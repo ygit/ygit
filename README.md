@@ -18,7 +18,7 @@
 
 ## 🧑‍💻 About Me
 
-I'm a **Software Engineer E5** based in **India** 🇮🇳 with 12+ years of experience building products across the Apple ecosystem and mobile. Currently at **[100ms AI](https://www.100ms.ai/)**, I'm building AI Voice Agents for Healthcare. 
+I'm a **Software Engineer** based in **India** 🇮🇳 with 12+ years of experience building products across the Apple ecosystem and mobile. Currently at **[100ms AI](https://www.100ms.ai/)**, I'm building AI Voice Agents for Healthcare. 
 
 Previously at **[100ms Live](https://www.100ms.live/)**, I built live video conferencing & streaming SDKs for **iOS, Flutter, and React Native** powering real-time communication for thousands of developers worldwide.
 I have also built production grade popular Mobile SDKs at my previous companies like CleverTap, WebEngage & Jio-Haptik.
@@ -29,8 +29,8 @@ I also started **[Swift Mumbai](https://swiftmumbai.in/)**, one of India's most 
 
 ## 🔭 What I'm Currently Working On
 
-- 🤖 &nbsp; Building production **voice AI agents for healthcare** at [100ms AI](https://www.100ms.ai/)  powering automated patient outreach, appointment scheduling, and clinical triage over phone calls.
-- 🛠️ &nbsp; Built **live video/audio conferencing & streaming SDKs** at [100ms](https://www.100ms.live/) across iOS, Android, Flutter & React Native
+- 🤖 &nbsp; Building production **voice AI agents for healthcare** at [100ms AI](https://www.100ms.ai/)  powering insurance benefits verification, prior authorization & appointment scheduling over phone calls.
+- 🛠️ &nbsp; Built **live video/audio conferencing & streaming SDKs** at [100ms](https://www.100ms.live/) across iOS, Android, Flutter, React Native & Web
 - 🍎 &nbsp; Built **[Awesome SwiftUI](https://github.com/ygit/swiftui)** — 1,300+ ⭐ resource collection
 - 🎤 &nbsp; Organising meetups & workshops through **[Swift Mumbai](https://swiftmumbai.in/)**, **[Swift Bengaluru](https://www.linkedin.com/company/swiftbengaluru/)** & **[Swift Bharat](https://www.swiftbharat.org/)** - Apple platforms developers communities
 
