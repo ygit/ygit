@@ -188,9 +188,6 @@ body::before {
 .identity .role { max-width: 305px; }
 .about-lead { font-size: clamp(30px, 3.2vw, 43px); line-height: 1.16; letter-spacing: -1.2px; text-wrap: balance; }
 #about > p, .page-head > p { text-wrap: pretty; }
-.availability { display: flex; align-items: flex-start; gap: 11px; border-top: 1px solid var(--line); margin-top: 30px; padding-top: 20px; }
-.availability p { font-size: 12px; line-height: 1.8; margin: 0; }
-.status-dot { flex: 0 0 7px; height: 7px; background: var(--green); border-radius: 50%; margin-top: 7px; }
 .section-intro { font-size: 28px; line-height: 1.3; letter-spacing: -.6px; color: var(--ink); }
 .project-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 20px; padding: 27px 0; border-top: 1px solid var(--line); }
 .project-number { padding-top: 3px; color: var(--green); font: 12px/1.8 var(--mono); }
