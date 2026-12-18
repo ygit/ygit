@@ -83,17 +83,40 @@
      <p>As an <strong>OpenAI Codex Ambassador</strong>, I bring developers together in Mumbai and Bengaluru to share how they use Codex in their day-to-day work. I also started <a href="https://swiftmumbai.in/"><strong>Swift Mumbai</strong></a>, one of India’s most active Apple developer communities, and regularly speak at conferences and meetups across India.</p>
     </section>
     <section id="experience">
+<div class="experience-heading">
 <h2 class="section-label">Experience</h2>
-<article class="experience">
+<nav aria-label="Companies">
+<a href="#experience-100ms">100ms</a>
+<a href="#experience-clevertap">CleverTap</a>
+<a href="#experience-webengage">WebEngage</a>
+<a href="#experience-haptik">Haptik</a>
+<a href="#experience-inspeero">Inspeero</a>
+</nav>
+</div>
+<article class="experience" id="experience-100ms">
 <div class="period">Feb 2021–Present</div>
 <div>
 <h3>
 <a href="https://www.100ms.ai/">100ms ↗</a>
 </h3>
 <p class="job-role">Software Engineer</p>
-<p>When 100ms moved into healthcare voice AI in late 2024, I became a senior individual contributor. I built <a href="/work/healthcare-voice-agents/">benefits verification agents</a> and the <a href="/work/agent-evaluation/">tools to evaluate them</a>. I also built a <a href="/work/fax-extraction/">Go service for referral faxes</a> and worked on <a href="/work/patient-scheduling/">patient scheduling</a>.</p>
-<p>I contributed to the <a href="/work/agent-platform/#voice">real-time voice infrastructure</a>, mentored engineers, and led the team’s <a href="/work/agent-platform/#engineering">adoption of Claude Code and Codex</a>.</p>
-<p>I joined as one of the first five engineers and co-built the WebRTC iOS SDK. I then led the initial architecture and development of our Flutter and React Native SDKs while managing three engineers.</p>
+<p>I joined as one of the first five engineers at 100ms. I co-built our first iOS SDK and went on to lead cross-platform SDK development. When we pivoted to healthcare voice AI in late 2024, I moved into a senior individual contributor role.</p>
+<h4>Healthcare voice AI</h4>
+<ul>
+<li>I built our <a href="/work/healthcare-voice-agents/">benefits verification agents</a> from scratch. I designed how they navigate insurer phone menus, choose follow-up questions about coverage and exceptions, and <a href="/work/stateful-retries/">resume a dropped call</a> using answers that still apply.</li>
+<li>The <a href="/work/structured-extraction/">LLM extraction pipeline</a> I built turns spoken answers into structured records while the call continues. When the model copied dates and reference numbers from prior authorizations into exception requests, I added checks to catch those mistakes.</li>
+<li>An agent asked about appealing a request nobody had filed. I changed both the rule that picked the next question and the Python and TypeScript code that scored the call. I built <a href="/work/agent-evaluation/">replay tools and evaluations</a> to test both decisions against the same conversation.</li>
+<li>For <a href="/work/patient-scheduling/">patient scheduling</a>, I implemented eligibility checks and handoffs to staff, then connected the agent to the booking tool. I changed how it handles silence so it wouldn’t ask “Are you there?” while the clinic’s system processed a booking.</li>
+<li>I built a <a href="/work/fax-extraction/">Go service for referral faxes</a> using OCR and Temporal. A second model checks the extracted values against the page layout to catch errors such as assigning a clinician’s phone number to a patient.</li>
+<li>I contributed to the <a href="/work/agent-platform/#voice">real-time voice infrastructure</a> and used audio tests and traces to investigate repeated questions, missed words and delays in saving answers.</li>
+<li>I led our <a href="/work/agent-platform/#engineering">AI-assisted engineering initiative</a> and mentored engineers on the team. I wrote shared workflows for Claude Code and Codex, added safeguards for patient data and automated code reviews and release checks.</li>
+</ul>
+<h4>Live video and streaming SDKs</h4>
+<ul>
+<li>Another engineer and I built the <strong>WebRTC iOS SDK</strong> from scratch. I worked on media architecture, audio sessions and call reliability, including how the SDK handles an incoming phone call during a meeting.</li>
+<li>I started the <strong>Flutter and React Native SDKs</strong>, led their architecture and managed three engineers. I wrote the Swift bridge for participant updates and added support for switching between the earpiece and speaker in React Native.</li>
+<li>I worked directly with enterprise developers on integrations, production incidents and scaling. When a video tile stayed blank, the <strong>analytics and diagnostics</strong> I added showed whether the client was waiting for the video track or the participant information needed to display it.</li>
+</ul>
 <div class="tags">
 <span>Voice AI</span>
 <span>Python</span>
@@ -105,13 +128,19 @@
 <a class="text-link" href="/work/realtime-mobile-sdks/">Explore the 100ms SDKs ↗</a>
 </div>
 </article>
-<article class="experience">
+<article class="experience" id="experience-clevertap">
 <div class="period">Mar 2020–Feb 2021</div>
 <div>
 <h3>CleverTap</h3>
 <p class="job-role">Lead iOS Engineer</p>
-<p>I owned the iOS SDK and built its geofencing framework from scratch. I brought feature flags to Flutter, inbox features to Unity, and notification callbacks to hybrid apps.</p>
-<p>I introduced automated testing and mobile CI across the team and worked with enterprise developers on performance issues and production incidents.</p>
+<p>As technical lead, I owned the entire iOS SDK and contributed to the Flutter, React Native and Unity SDKs. I worked directly with enterprise engineers on production incidents and performance bottlenecks, using reference apps I built to isolate integration problems.</p>
+<ul>
+<li>I built the <strong>iOS Geofencing SDK</strong> from scratch with Core Location. Apps could trigger a campaign when a device entered a store’s neighborhood. I passed the region details along with each event and adapted the SDK to iOS 14’s location permission changes.</li>
+<li>I added remote configuration and feature flags to Flutter, custom inboxes and native displays to Unity, and callbacks that pass notification data from iOS to hybrid apps when someone taps a push notification.</li>
+<li>The SDK checked whether an app was in the foreground before opening a deep link. I fixed a <strong>threading issue</strong> by moving that UIKit check to the main queue.</li>
+<li>I introduced <strong>mobile CI/CD and end-to-end testing</strong> across the team, using Bitrise for builds, CodeBeat for automated checks, and Quick, Nimble and OCMock for behavioral tests.</li>
+<li>My integration tests reached <a href="https://github.com/CleverTap/clevertap-segment-ios/pull/7">100% code coverage for the Segment wrapper</a> and <a href="https://github.com/CleverTap/mparticle-apple-integration-clevertap/pull/4">over 82% for the mParticle wrapper</a> at the time. For Cordova, I simplified installation by moving the iOS dependencies to CocoaPods.</li>
+</ul>
 <div class="tags">
 <span>Core Location</span>
 <span>Geofencing</span>
@@ -123,12 +152,18 @@
 <a class="text-link" href="/work/clevertap/">Explore geofencing and SDK testing ↗</a>
 </div>
 </article>
-<article class="experience">
+<article class="experience" id="experience-webengage">
 <div class="period">Sep 2018–Mar 2020</div>
 <div>
 <h3>WebEngage</h3>
 <p class="job-role">Lead, Mobile Technology (iOS)</p>
-<p>I led iOS SDK engineering and managed two junior engineers. My work spanned analytics, personalized campaigns, and messaging. I built WebEngage Doctor to help enterprise developers, customer success, and our own engineers diagnose integration problems.</p>
+<p>I owned the iOS SDK from architecture through release, managed and mentored two junior engineers, and served as the main technical contact for several enterprise customers.</p>
+<ul>
+<li>I built <strong>analytics and campaign features</strong> that let teams track events, segment users and deliver personalized push notifications and in-app messages.</li>
+<li>A notification could appear on a phone while its impression was missing from the dashboard. I added <strong>push impression tracking</strong> to the iOS notification service extension so teams could measure impressions separately from taps.</li>
+<li>I built <strong>WebEngage Doctor</strong> so enterprise developers, customer success and our own engineers could diagnose SDK integration issues. I also built reference apps and standardized the guides for native and hybrid integrations.</li>
+<li>I worked with customers on startup performance and redesigned SDK initialization to run asynchronously with Grand Central Dispatch. I automated releases with Fastlane and Bitrise and helped teams troubleshoot upgrades.</li>
+</ul>
 <div class="tags">
 <span>SDK diagnostics</span>
 <span>GCD</span>
@@ -139,12 +174,19 @@
 <a class="text-link" href="/work/webengage/">See how we debugged integrations ↗</a>
 </div>
 </article>
-<article class="experience">
+<article class="experience" id="experience-haptik">
 <div class="period">Feb 2016–Sep 2018</div>
 <div>
 <h3>Haptik</h3>
 <p class="job-role">Lead iOS Engineer</p>
-<p>I joined as the second iOS engineer and grew into leading the team. When Haptik expanded from a consumer assistant into B2B software, I built HaptikLib and moved our own app onto the SDK. I also worked with the NLP team on structured chat responses and led payment integrations.</p>
+<p>I joined as Haptik’s second iOS engineer and eventually led the team across the consumer assistant and enterprise SDK. I helped hire and mentor engineers, planned the roadmap and led two redesigns of the consumer app.</p>
+<ul>
+<li>When Haptik moved into B2B SaaS, I designed and built <strong>HaptikLib</strong> from scratch. I turned our own app into a client of the SDK, so we used the same chat components and APIs we shipped to partners through CocoaPods.</li>
+<li>A bot reply could offer a choice of cabs or ask someone to pay. I worked with backend and NLP engineers on <strong>Haptik Structured Language</strong> and built the iOS parser that turned JSON replies into interactive chat components the product team could configure.</li>
+<li>I led the move to MVVM, built the Core Data store for conversations and worked on real-time message delivery over MQTT. I built a shared networking client and let partners customize the chat interface to match their own apps.</li>
+<li>I led <strong>payment integrations</strong> with Amazon Pay, PhonePe, PayU, Freecharge, MobiKwik and ICICI Bank. I also worked on cab bookings with Ola and Uber, food ordering with Zomato and Swiggy, and travel integrations with MakeMyTrip and EaseMyTrip.</li>
+<li>I introduced code reviews and crash monitoring, coordinated testing with QA and automated builds and beta distribution with Fastlane, Bitrise and TestFlight.</li>
+</ul>
 <div class="tags">
 <span>SDK architecture</span>
 <span>MVVM</span>
@@ -155,12 +197,19 @@
 <a class="text-link" href="/work/haptik/">Explore HaptikLib and the consumer app ↗</a>
 </div>
 </article>
-<article class="experience">
+<article class="experience" id="experience-inspeero">
 <div class="period">Jul 2014–Feb 2016</div>
 <div>
 <h3>Inspeero Technologies</h3>
 <p class="job-role">iOS Developer</p>
-<p>As the primary iOS developer for Electrocompaniet Remote, I worked with firmware engineers to keep a home media library of around 50,000 tracks plus video in sync. The app appeared at CES in 2015 and at later shows.</p>
+<p>I worked on six iOS projects. As the primary iOS developer for <strong>Electrocompaniet Remote</strong>, I owned the architecture and implementation of the iPhone and iPad app. Electrocompaniet showcased it at CES in Las Vegas in 2015 and at later shows.</p>
+<ul>
+<li>I worked with international clients and firmware engineers on device discovery and playback. The app found players using Bonjour and listened for changes from the XBMC player over a socket. I built controls for the queue, audio and video settings, and speakers in different rooms.</li>
+<li>I built <strong>Smart Sync</strong> to update a library of around 50,000 tracks plus video while someone browsed an album. I used separate Core Data contexts and Grand Central Dispatch to process changes in the background.</li>
+<li>On <strong>Timbuktu Apps</strong>, I refined animations and gestures for two children’s games. For <strong>Kid Key</strong>, I built the carousel parents used to select a behavior and helped match it to suggested strategies.</li>
+<li>For <strong>Benefit Link</strong>, I implemented login and signup and built a custom collection view with expandable sections for insurance policies and retirement accounts.</li>
+<li>I worked on personalized rankings and saved media in <strong>Horoscope Evaluator</strong>. For <strong>Masked Media</strong>, I helped build a catalog for browsing event photos and playing videos from a server on the local network.</li>
+</ul>
 <div class="tags">
 <span>Connected devices</span>
 <span>Core Data</span>
