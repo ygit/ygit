@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Real-time audio and video SDKs at 100ms — Yogesh Singh
+  </title>
+  <meta content="Yogesh Singh’s work on iOS, Flutter, and React Native communication SDKs at 100ms, with public examples and talks." name="description"/>
+  <link href="https://yogeshsingh.space/work/realtime-mobile-sdks/" rel="canonical"/>
+  <meta content="Real-time audio and video SDKs at 100ms — Yogesh Singh" property="og:title"/>
+  <meta content="Yogesh Singh’s work on iOS, Flutter, and React Native communication SDKs at 100ms, with public examples and talks." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://yogeshsingh.space/work/realtime-mobile-sdks/" property="og:url"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="#0e182b" name="theme-color"/>
+  <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="/styles.css" rel="stylesheet"/>
+  <meta content="@_yogeshsingh" name="twitter:creator"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="wrap">
+   <header class="header">
+    <a class="brand" href="/">
+     Yogesh Singh
+     <span>
+      .
+     </span>
+    </a>
+    <nav aria-label="Main navigation">
+     <a aria-current="page" href="/work/">
+      Work
+     </a>
+     <a href="/writing/">
+      Writing
+     </a>
+     <a href="/about/">
+      About
+     </a>
+     <a href="/speaking/">
+      Community &amp; Speaking
+     </a>
+    </nav>
+   </header>
+   <main id="main">
+    <div class="page-head">
+     <a class="back" href="/work/#mobile">← Mobile projects</a>
+     <p class="eyebrow case-eyebrow">100ms · Real-time communication</p>
+     <h1>Building video SDKs for iOS, Flutter, and React Native</h1>
+     <p class="intro">I joined 100ms as one of its first five engineers. Another engineer and I built the WebRTC-based iOS SDK from scratch. I then led the architecture and initial development of the Flutter and React Native SDKs.</p>
+    </div>
+    <section class="case-summary" aria-labelledby="case-summary-heading">
+     <h2 id="case-summary-heading">At a glance</h2>
+     <dl>
+      <div><dt>Problem</dt><dd>Apps need a consistent picture of a live room even as participants join, media arrives, and the operating system interrupts audio.</dd></div>
+      <div><dt>My contribution</dt><dd>I worked on WebRTC architecture, audio sessions, reliability, and diagnostics. I managed three engineers across the cross-platform SDKs.</dd></div>
+      <div><dt>Key decision</dt><dd>Track the media and its identifying information separately so we can diagnose what an app is waiting for.</dd></div>
+      <div><dt>Outcome &amp; evidence</dt><dd>The public SDKs and examples below show the developer APIs, including how a React Native app receives changes to its participant list.</dd></div>
+     </dl>
+    </section>
+    <div class="article-grid">
+     <aside>
+      <p><b>My role</b>iOS frameworks engineer, then engineering manager for Flutter and React Native</p>
+      <p><b>Tools &amp; platforms</b>Swift · WebRTC · iOS · Android · Flutter · React Native</p>
+      <a href="/#contact">Discuss this work ↗</a>
+     </aside>
+     <article class="prose">
+      <h2>What an app needs to know</h2>
+      <p>Consider a video tile that shows a name but no picture. Has the participant stopped sending video? Is the client waiting for a track? Or has a track arrived that the SDK can’t yet match to the right participant?</p>
+      <p>At 100ms I worked on the boundary between WebRTC and the application. A room can support live audio and video, HLS and RTMP streaming, chat, screen sharing, whiteboards, polls, and quizzes. Each app decides what to display using the state and callbacks it receives from the SDK.</p>
+      <picture>
+<source media="(max-width: 600px)" srcset="/assets/sdk-layers-mobile.svg"/>
+<img alt="Conceptual application, SDK, and media/platform boundaries." class="plate" height="270" src="/assets/sdk-layers.svg" width="760"/>
+</picture>
+      <h2>Diagnosing a missing video track</h2>
+      <p>WebRTC delivers media tracks while signaling tells the client which participant published each track. Either can arrive first. Treating every gap as an error would create noise during a normal join.</p>
+      <p>I added timestamps and analytics to distinguish a temporary ordering difference from a mismatch that persisted. That gave us a way to investigate a report even when the same sequence was hard to reproduce locally.</p>
+      <dl class="signal-list">
+       <div><dt>Media arrives first</dt><dd>The SDK has a track but still needs the information that connects it to the right participant.</dd></div>
+       <div><dt>Signaling arrives first</dt><dd>The SDK knows to expect the track. The corresponding WebRTC media has yet to arrive.</dd></div>
+       <div><dt>The gap persists</dt><dd>The diagnostic event identifies the missing side of the pair. Recovery and rendering still need separate checks.</dd></div>
+      </dl>
+      <h2>Handling interruptions on iOS</h2>
+      <p>I also worked on call reliability and audio session management. An incoming phone call, for example, can interrupt audio while the participant is still in the room. Debugging that experience means checking the operating system’s audio session alongside the participant’s microphone state and the room connection.</p>
+      <h2>Taking the SDK across platforms</h2>
+      <p>I managed three engineers across Flutter and React Native while continuing to contribute to iOS and Android. One challenge was deciding how much native room state to expose to application code when membership changed.</p>
+      <p>In React Native, I worked on the <a href="https://github.com/100mslive/100ms-react-native/pull/1228">participant list update API</a>. I wrote the Swift bridge that forwards lists of added and removed participants. The JavaScript application can use those changes to update its roster incrementally as people join and leave.</p>
+      <p>React Native developers could switch audio outputs on Android, but the same API returned an “unavailable” message on iOS. I <a href="https://github.com/100mslive/100ms-react-native/pull/1356">implemented the iOS side of the API</a>, mapping the app’s choice of earpiece or speaker to the native audio device and reporting errors back to JavaScript.</p>
+      <p>Closing the app during a call raised another question. Who tells the room a participant has left? I updated the iOS bridges for <a href="https://github.com/100mslive/100ms-flutter/pull/1727">Flutter</a> and <a href="https://github.com/100mslive/100ms-react-native/pull/1313">React Native</a> to leave an active room when iOS signals that the app is about to terminate. That signal has a limit. If someone force-quits a backgrounded app, iOS can end the process without sending it.</p>
+      <h2>Working with enterprise developers</h2>
+      <p>I worked directly with customer engineers from their first integration through launch and scaling. During a production incident, a report about a missing participant could involve the native SDK, an event crossing the bridge, or the app’s handling of that event. Being able to follow the same update across those boundaries helped us narrow the investigation.</p>
+      <h2>Explore the public work</h2>
+      <ul>
+       <li>
+        <a href="https://github.com/100mslive/100ms-ios-sdk">
+         100ms iOS SDK
+        </a>
+       </li>
+       <li>
+        <a href="https://github.com/100mslive/100ms-flutter">
+         100ms Flutter SDK
+        </a>
+       </li>
+       <li>
+        <a href="https://github.com/100mslive/100ms-react-native">
+         100ms React Native SDK
+        </a>
+       </li>
+       <li>
+        <a href="https://www.100ms.live/docs/ios/v2/quickstart/quickstart">
+         100ms iOS quickstart
+        </a>
+       </li>
+       <li>
+        <a href="https://www.youtube.com/watch?v=NqG5Io3LHnI">
+         Building Commercial Frameworks — talk
+        </a>
+       </li>
+       <li>
+        <a href="https://www.youtube.com/watch?v=jusArrC88JM">
+         Using MQTT in Real-Time Chat Applications — talk
+        </a>
+       </li>
+      </ul>
+      <div class="case-next">
+       <span class="eyebrow">Continue exploring</span>
+       <a href="/work/healthcare-voice-agents/">My next chapter at 100ms · Healthcare voice agents ↗</a>
+       <a href="/work/clevertap/">Earlier work · Geofencing at CleverTap ↗</a>
+      </div>
+     </article>
+    </div>
+   </main>
+   <footer class="footer">
+    <span>
+     Yogesh Singh · Engineer &amp; community builder · India
+    </span>
+    <div>
+     <a href="https://github.com/ygit">
+      GitHub
+     </a>
+     <a href="https://www.linkedin.com/in/yogeshsingh2810/">
+      LinkedIn
+     </a>
+     <a href="https://x.com/_yogeshsingh/">
+      X / Twitter
+     </a>
+    </div>
+   </footer>
+  </div>
+  <script defer="" src="/spotlight.js">
+  </script>
+ </body>
+</html>

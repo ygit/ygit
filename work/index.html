@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Selected Work — Yogesh Singh
+  </title>
+  <meta content="Healthcare voice AI, document processing, evaluation, real-time video, and mobile projects at 100ms, CleverTap, WebEngage, Haptik, and Inspeero." name="description"/>
+  <link href="https://yogeshsingh.space/work/" rel="canonical"/>
+  <meta content="Selected Work — Yogesh Singh" property="og:title"/>
+  <meta content="Healthcare voice AI, document processing, evaluation, real-time video, and mobile projects at 100ms, CleverTap, WebEngage, Haptik, and Inspeero." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://yogeshsingh.space/work/" property="og:url"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="#0e182b" name="theme-color"/>
+  <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="/styles.css" rel="stylesheet"/>
+  <meta content="@_yogeshsingh" name="twitter:creator"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="wrap">
+   <header class="header">
+    <a class="brand" href="/">
+     Yogesh Singh
+     <span>
+      .
+     </span>
+    </a>
+    <nav aria-label="Main navigation">
+     <a aria-current="page" href="/work/">
+      Work
+     </a>
+     <a href="/writing/">
+      Writing
+     </a>
+     <a href="/about/">
+      About
+     </a>
+     <a href="/speaking/">
+      Community &amp; Speaking
+     </a>
+    </nav>
+   </header>
+   <main id="main">
+    <div class="page-head">
+     <p class="eyebrow">
+      Selected work
+     </p>
+     <h1>
+      Healthcare AI and mobile engineering
+     </h1>
+     <p class="intro">I build voice agents that call US insurers and patients. I started at 100ms building real-time video SDKs, then moved into healthcare AI in late 2024.</p>
+    </div>
+    <div class="full flagship-index">
+     <nav class="topic-jumps" aria-label="Project areas">
+      <a href="#voice-workflows">01 / Voice workflows</a>
+      <a href="#reliable-data">02 / Reliable data</a>
+      <a href="#evaluation-tooling">03 / Evaluation</a>
+      <a href="#more-work">04 / Platform</a>
+      <a href="#mobile">05 / Mobile projects</a>
+     </nav>
+     <article class="flagship" id="voice-workflows" aria-labelledby="work-voice-workflows">
+      <p class="eyebrow">01 / Conversation design · Agent state · Rollout</p>
+      <h2 id="work-voice-workflows"><a href="/work/healthcare-voice-agents/">Benefits verification &amp; patient scheduling <span aria-hidden="true">↗</span></a></h2>
+      <p class="flagship-intro">The insurer agent navigates the phone menu and changes its questions as a representative confirms coverage. The scheduling agent checks eligibility, offers a slot, and waits for the booking tool to confirm it.</p>
+      <dl class="flagship-facts">
+       <div><dt>My contribution</dt><dd>I built the benefits agents from scratch, including the state machine, extraction pipeline, and evaluations. On scheduling calls, I worked on eligibility checks, handoffs, booking tools, and visit notes.</dd></div>
+       <div><dt>Key decision</dt><dd>Keep the conversation, extracted fields, completion rules, and resumed-call state aligned around the same workflow.</dd></div>
+       <div><dt>Evidence</dt><dd>Shared workflow scenarios and schema checks, with focused prompt and audio testing on specific revisions. Verification limits are documented in the supporting case studies.</dd></div>
+      </dl>
+
+       <div class="supporting-studies">
+        <h3>Supporting case studies</h3>
+        <ul>        <li><a href="/work/healthcare-voice-agents/">Recovery routes &amp; conversation design <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/work/patient-scheduling/">Patient scheduling &amp; booking coordination <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/work/stateful-retries/">Fresh evidence across repeated calls <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/work/controlled-rollout/">Program rollout &amp; compatibility <span aria-hidden="true">↗</span></a></li></ul>
+       </div>
+      <a class="text-link" href="/work/healthcare-voice-agents/">Read the main case study ↗</a>
+     </article>
+     <article class="flagship" id="reliable-data" aria-labelledby="work-reliable-data">
+      <p class="eyebrow">02 / Structured extraction · Grounding · Python / TypeScript</p>
+      <h2 id="work-reliable-data"><a href="/work/fax-extraction/">Reliable extraction and decision systems <span aria-hidden="true">↗</span></a></h2>
+      <p class="flagship-intro">A referral fax can contain several phone numbers. The system needs to tell which one belongs to the patient and flag disagreements when two models read the page differently.</p>
+      <dl class="flagship-facts">
+       <div><dt>My contribution</dt><dd>I built a Go fax-extraction service with independent model review, and implemented benefits-field cleanup and evidence-preserving decision logic across Python and TypeScript.</dd></div>
+       <div><dt>Key decision</dt><dd>Check which request each field belongs to and verify that processing a record again preserves the evidence.</dd></div>
+       <div><dt>Evidence</dt><dd>For benefits-call cleanup, a historical offline replay of 1,346 calls cleared 163 copied values across 33 calls, with no disposition-code changes. The fax project has separate implementation and test evidence.</dd></div>
+      </dl>
+
+       <div class="supporting-studies">
+        <h3>Supporting case studies</h3>
+        <ul>        <li><a href="/work/fax-extraction/">Medical-fax extraction &amp; independent review <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/work/structured-extraction/">Preserving field ownership <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/work/grounded-output/">Preventing unsupported conclusions <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/work/shared-decision-engine/">One contract across two runtimes <span aria-hidden="true">↗</span></a></li></ul>
+       </div>
+      <a class="text-link" href="/work/fax-extraction/">Read the main case study ↗</a>
+     </article>
+     <article class="flagship" id="evaluation-tooling" aria-labelledby="work-evaluation-tooling">
+      <p class="eyebrow">03 / Replay · Prompt regressions · Ablation</p>
+      <h2 id="work-evaluation-tooling"><a href="/work/agent-evaluation/">Agent evaluation tooling <span aria-hidden="true">↗</span></a></h2>
+      <p class="flagship-intro">An agent asked about an appeal when nobody had filed the original request. I built a repeatable test for the exact point in the conversation where it went wrong.</p>
+      <dl class="flagship-facts">
+       <div><dt>My contribution</dt><dd>I built local call-replay tooling and strengthened regression coverage across rendered prompts, model responses, extraction lag, resumed context, and grading.</dd></div>
+       <div><dt>Key decision</dt><dd>Require the test to reach the problem and make useful progress. Remove individual changes to check which ones matter.</dd></div>
+       <div><dt>Evidence</dt><dd>In repeated prompt tests, the agent asked an unnecessary appeal question in 32 of 120 baseline runs and 0 of 240 runs with the fix.</dd></div>
+      </dl>
+
+       <div class="supporting-studies">
+        <h3>Supporting case studies</h3>
+        <ul>        <li><a href="/work/agent-evaluation/">From failure to regression coverage <span aria-hidden="true">↗</span></a></li></ul>
+       </div>
+      <a class="text-link" href="/work/agent-evaluation/">Read the main case study ↗</a>
+     </article>
+     <section id="more-work">
+      <p class="eyebrow">04 / 100ms · Platform engineering</p>
+      <h2>From a live call to a release</h2>
+      <div class="cards supporting-cards">
+       <article class="card"><span class="num">Real-time voice</span><h3>Inside a turn</h3><p>Follow a pause in speech through telephony, transcription, the conversation model, and audio playback.</p><a href="/work/agent-platform/#voice">Follow the audio ↗</a></article>
+       <article class="card"><span class="num">Shared services</span><h3>From speech to a record</h3><p>How shared schemas connect the fields an agent extracts to backend services and the people reviewing a call.</p><a href="/work/agent-platform/">Explore the platform ↗</a></article>
+       <article class="card"><span class="num">Engineering leadership</span><h3>AI-assisted development</h3><p>How I led the team’s adoption of Claude Code and Codex, added privacy safeguards, and automated reviews and releases.</p><a href="/work/agent-platform/#engineering">Explore the workflow ↗</a></article>
+      </div>
+     </section>
+     <section id="mobile" aria-labelledby="mobile-heading">
+      <p class="eyebrow">05 / Mobile projects</p>
+      <h2 id="mobile-heading">Real-time SDKs and apps</h2>
+      <ul class="project-directory">
+       <li><a href="/work/realtime-mobile-sdks/">
+        <span class="company">100ms</span>
+        <span><strong>Live audio and video across three SDKs</strong><small>WebRTC, call diagnostics, and how native events reach a React Native app.</small></span>
+        <span aria-hidden="true">↗</span>
+       </a></li>
+       <li><a href="/work/clevertap/">
+        <span class="company">CleverTap</span>
+        <span><strong>Geofencing for iOS</strong><small>Location-based campaigns, mobile testing, and new features for Flutter, Unity, and React Native.</small></span>
+        <span aria-hidden="true">↗</span>
+       </a></li>
+       <li><a href="/work/webengage/">
+        <span class="company">WebEngage</span>
+        <span><strong>WebEngage Doctor</strong><small>Tools for engineers and customer success teams to diagnose SDK integration issues.</small></span>
+        <span aria-hidden="true">↗</span>
+       </a></li>
+       <li><a href="/work/haptik/">
+        <span class="company">Haptik</span>
+        <span><strong>From personal assistant to HaptikLib</strong><small>How the consumer app became a client of our commercial chat SDK.</small></span>
+        <span aria-hidden="true">↗</span>
+       </a></li>
+       <li><a href="/work/inspeero/">
+        <span class="company">Inspeero</span>
+        <span><strong>Electrocompaniet Remote and five other projects</strong><small>Connected devices, a 50,000-track library, and background synchronization.</small></span>
+        <span aria-hidden="true">↗</span>
+       </a></li>
+       <li><a href="https://github.com/ygit/swiftui">
+        <span class="company">Open source</span>
+        <span><strong>Awesome SwiftUI</strong><small>A community collection of SwiftUI resources, libraries, and learning materials.</small></span>
+        <span aria-hidden="true">↗</span>
+       </a></li>
+      </ul>
+     </section>
+    </div>
+   </main>
+   <footer class="footer">
+    <span>
+     Yogesh Singh · Engineer &amp; community builder · India
+    </span>
+    <div>
+     <a href="https://github.com/ygit">
+      GitHub
+     </a>
+     <a href="https://www.linkedin.com/in/yogeshsingh2810/">
+      LinkedIn
+     </a>
+     <a href="https://x.com/_yogeshsingh/">
+      X / Twitter
+     </a>
+    </div>
+   </footer>
+  </div>
+  <script src="/spotlight.js" defer>
+</script>
+ </body>
+</html>
