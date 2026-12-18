@@ -48,7 +48,7 @@
 <a class="back" href="/work/">← All work</a>
 <p class="eyebrow case-eyebrow">100ms · Selected contribution</p>
 <h1>From production failure to regression coverage</h1>
-<p class="intro">Turned an unnecessary appeal question into a repeatable regression across prompt rendering, model responses, saved state, and grading.</p>
+<p class="intro">The agent asked about appealing a decision that had never been made. I used call replay to trace the failure from a conversation rule to the code that graded the call.</p>
 </div>
 <section class="case-summary" aria-labelledby="case-summary-heading">
      <h2 id="case-summary-heading">At a glance</h2>
@@ -56,7 +56,7 @@
        <div><dt>Problem</dt><dd>An agent could ask about an appeal after learning the underlying exception request had never been filed.</dd></div>
        <div><dt>My contribution</dt><dd>Shared eligibility fixes, local call-replay tooling, repeated prompt regressions, and component ablations.</dd></div>
        <div><dt>Key decision</dt><dd>Reproduce extraction lag and require the test to reach the failing branch while still making useful progress.</dd></div>
-       <div><dt>Outcome &amp; evidence</dt><dd>Selected historical prompt replays: 0/240 inappropriate asks on the fix versus 32/120 on the baseline. These are repeated test scenarios; final audio and Cekura verification limits remain below.</dd></div>
+       <div><dt>Outcome &amp; evidence</dt><dd>The unnecessary question appeared in 32 of 120 baseline prompt tests and 0 of 240 runs with the fix. The audio and simulation checks had separate limits.</dd></div>
      </dl>
     </section>
     <div class="article-grid">
@@ -66,7 +66,7 @@
 <p>
 <b>Focus</b>LLM evaluation · Replay · Ablation</p>
 <p>
-<b>My scope</b>Specific workflow, correctness, and reliability contributions within the team's platform.</p>
+<b>My scope</b>Evaluation tooling, benefits verification, and shared grading rules.</p>
 <p>
 <b>Evidence</b>Historical implementation and test results, reviewed November 2026.</p>
 <a href="/#contact">Discuss this work ↗</a>
@@ -74,8 +74,18 @@
 <article class="prose">
 <h2>The problem</h2>
 <p>After learning that an exception request had never been filed, the agent could still ask whether its appeal had been filed. Appeal availability opened the question module, while the grading engine separately required the answer. A prompt-only correction would leave those rules inconsistent.</p>
-<h2>What I built</h2>
-<p>I changed the shared eligibility condition in the question plan and grading engines, reconstructed the triggering conversation state, and strengthened regression coverage. I also built local call-replay tooling and contributed PHI-redacted transcript access for audit reviews.</p>
+<h2>Replaying a call before release</h2>
+<p>I built a local replay tool to run a past call through an unreleased version of the grading engine. That lets me compare what each version requires from the same saved answers. To test what the agent might actually say, I reconstruct the conversation at the failing turn and run the prompt repeatedly.</p>
+<p>For the appeal problem I changed the eligibility condition in both the question plan and the grading engines. The next turn had to skip the inapplicable question and still move the conversation forward.</p>
+<h2>What each test can catch</h2>
+<p>I built evaluation coverage across the voice workflow. Here’s how I choose which test to run when investigating a failure.</p>
+<dl class="signal-list">
+ <div><dt>Prompt and response</dt><dd>Inspect the rendered instructions and run the model repeatedly. A release check can catch a question that reappears only on some runs.</dd></div>
+ <div><dt>Extraction and grading</dt><dd>Check the fields saved from the answer, the end-of-call decision, and whether the Python and TypeScript graders agree.</dd></div>
+ <div><dt>Audio</dt><dd>Send synthesized speech through recognition and the conversation model. This exercises the words and timing that actually reach the agent.</dd></div>
+ <div><dt>Full conversations</dt><dd>Use simulated callers in Cekura to exercise longer scenarios. Check that the conversation reached the condition under test before interpreting the result.</dd></div>
+</dl>
+<p>I also worked on regression suites that gate releases, nightly scenarios with automated failure triage, and access to redacted transcripts for audit reviews. The results below cover the specific checks we ran for the appeal change.</p>
 <h2>Engineering decisions</h2>
 <h3>Reproduce the actual state at the failing turn.</h3>
 <p>Tests included rendered prompts, prior-call context, and the one-turn extraction lag. Seeding every final value before the next response would miss the behavior that triggered the failure.</p>
@@ -87,9 +97,9 @@
 <div class="result-block">
 <p class="eyebrow">Historical selected prompt replays</p>
 <p class="result-value">32 / 120 → 0 / 240</p>
-<p>Inappropriate appeal asks: baseline versus fix. Repeated scenarios are not independent production cases.</p>
+<p>Runs in which the agent asked the unnecessary question, before and after the fix. These were repeated test scenarios.</p>
 </div>
-<p>An earlier full-audio test recorded five baseline failures and five fix passes. The strengthened final audio test was not rerun, live extraction had limited repetition, and Cekura execution was not established for this change.</p>
+<p>An earlier full-audio test recorded five baseline failures and five fix passes. The final strengthened audio test still needed a rerun. Live extraction checks had limited repetition, and I could not verify a Cekura run for this change.</p>
 <p>I keep deterministic checks, real-model responses, focused regressions, full-flow tests, and scenario evaluations separate so that one green layer cannot conceal a missing one.</p>
 <blockquote>
 <p>A passing test is useful only if it reaches the changed behavior and still requires a meaningful response.</p>

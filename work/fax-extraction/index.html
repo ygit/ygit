@@ -83,10 +83,10 @@
 </aside>
 <article class="prose">
 <h2>The problem</h2>
-<p>Referral faxes combine scanned text, document layout, demographic fields, and clinical context. Producing valid JSON is only the first step: a system also needs to distinguish what the document says from what a model inferred, and expose uncertainty before downstream processing relies on it.</p>
+<p>A referral can list a patient, a referring clinician, and a receiving clinic on the same page. A model might read a phone number perfectly and still attach it to the wrong person. I needed a way to check the relationship between each value and its label on the original page.</p>
 <h2>What I built</h2>
 <p>I implemented a Go-based fax extraction service with OCR and model-based field extraction, integrated with Temporal activities. I later added a reviewer using a different model provider, confidence handling, review diagnostics, and tests around the service and workflow boundaries.</p>
-<p>The pipeline used layout-preserving OCR from LLMWhisperer and supported OpenAI and Gemini extraction paths. My review work included Gemini integration through Vertex AI and calibration changes to make uncertainty explicit in the reviewer’s response.</p>
+<p>LLMWhisperer preserved the page layout during OCR. In one configuration, GPT extracted the fields and Gemini reviewed them through Vertex AI. I passed the reviewer the layout and proposed values so it could check, for example, which name appeared beside a phone number. I kept the extractor’s confidence hidden from the reviewer.</p>
 <div class="diagram">
 <p class="eyebrow">Conceptual pipeline</p>
 <ol>
@@ -99,7 +99,7 @@
 </div>
 <h2>Engineering decisions</h2>
 <h3>Reduce anchoring in the review.</h3>
-<p>The reviewer sees the original OCR text and extracted fields, with confidence scores and derived fields removed. It makes its own determination about the document before reporting agreement. This gives it a different task from simply approving the first model’s answer.</p>
+<p>I also removed derived fields from the review request. The second model had to make its own determination from the source before reporting whether it agreed.</p>
 <h3>Do not average away a weak signal.</h3>
 <p>I combined extractor and reviewer confidence using a harmonic mean and capped the combined score when important determinations disagreed. The implementation also normalizes confidence representations and records uncertainty reasons. These are decision signals from models, not calibrated probabilities of correctness.</p>
 <h3>Keep review status separate from extraction output.</h3>

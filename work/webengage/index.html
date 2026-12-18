@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>SDK diagnostics and delivery at WebEngage — Yogesh Singh</title>
+  <meta content="Inside WebEngage Doctor, the integration tools, asynchronous startup, and release process I built while leading iOS SDK engineering." name="description"/>
+  <link href="https://yogeshsingh.space/work/webengage/" rel="canonical"/>
+  <meta content="SDK diagnostics and delivery at WebEngage — Yogesh Singh" property="og:title"/>
+  <meta content="Inside WebEngage Doctor, the integration tools, asynchronous startup, and release process I built while leading iOS SDK engineering." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://yogeshsingh.space/work/webengage/" property="og:url"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="#0e182b" name="theme-color"/>
+  <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="/styles.css" rel="stylesheet"/>
+  <meta content="@_yogeshsingh" name="twitter:creator"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="wrap">
+   <header class="header">
+    <a class="brand" href="/">
+     Yogesh Singh
+     <span>
+      .
+     </span>
+    </a>
+    <nav aria-label="Main navigation">
+     <a aria-current="page" href="/work/">
+      Work
+     </a>
+     <a href="/writing/">
+      Writing
+     </a>
+     <a href="/about/">
+      About
+     </a>
+     <a href="/speaking/">
+      Community &amp; Speaking
+     </a>
+    </nav>
+   </header>
+   <main id="main">
+    <div class="page-head">
+     <a class="back" href="/work/#mobile">← Mobile projects</a>
+     <p class="eyebrow case-eyebrow">WebEngage · Sep 2018 – Mar 2020</p>
+     <h1>Debugging an SDK inside a customer’s app</h1>
+     <p class="intro">When a campaign doesn’t appear on a phone, the customer sees one symptom. The investigation can span app startup, event tracking, notification delivery, and how the app integrated the SDK.</p>
+    </div>
+    <section class="case-summary" aria-labelledby="case-summary-heading">
+     <h2 id="case-summary-heading">At a glance</h2>
+     <dl>
+      <div><dt>Problem</dt><dd>Enterprise developers, customer success, and our own engineers needed a shared way to investigate SDK behavior.</dd></div>
+      <div><dt>My contribution</dt><dd>I owned the iOS SDK, managed and mentored two junior engineers, and served as the technical contact for enterprise customers.</dd></div>
+      <div><dt>Key decision</dt><dd>Give teams a diagnostic app and working API examples they can use alongside the integration guide.</dd></div>
+      <div><dt>Outcome &amp; evidence</dt><dd>WebEngage Doctor supported all three groups. The public example app and notification extension show two parts of that work.</dd></div>
+     </dl>
+    </section>
+    <div class="article-grid">
+     <aside>
+      <p><b>My role</b>Lead, Mobile Technology (iOS)</p>
+      <p><b>Tools &amp; platforms</b>iOS · Grand Central Dispatch · CocoaPods · Fastlane · Bitrise</p>
+      <a href="/#contact">Discuss this work ↗</a>
+     </aside>
+     <article class="prose">
+      <h2>Building WebEngage Doctor</h2>
+      <p>As the engineering contact for enterprise customers, I worked directly with their developers on production issues. For example, if a phone displays a notification but the dashboard shows no impression, I’d start by checking the tracking event. If the phone never receives the notification, I’d start with delivery.</p>
+      <p>I built <strong>WebEngage Doctor</strong> so our engineers, customer success team, and enterprise developers could inspect SDK behavior and identify integration problems. I also standardized documentation across native and hybrid SDKs and built <a href="https://github.com/WebEngage/iOS-SDK-Example">reference apps</a> that exercised the APIs. The examples gave us a working integration to compare with a customer’s implementation.</p>
+      <h2>Following a campaign through the SDK</h2>
+      <p>I built features across analytics, segmentation, personalization, campaign delivery, push notifications, and in-app messaging. For example, the app can record an event, a campaign can target a relevant segment, and the phone can display a personalized message. The campaign team also needs to know what happened after delivery.</p>
+      <p>On iOS, a notification service extension can run separately from the main app. I added <a href="https://github.com/WebEngage/WebEngageAppEx/pull/4">push impression tracking to the extension</a>. Tracking an impression there captures a different event from a person tapping a notification to open the app.</p>
+      <h2>Startup and releases</h2>
+      <p>Every integrating app runs the SDK’s initialization code. I reworked initialization to run asynchronously with Grand Central Dispatch and worked on performance bottlenecks with customer teams. I also kept the <a href="https://github.com/WebEngage/iOS-SDK-Example/pull/4">example app in step with major SDK releases</a>.</p>
+      <p>I automated SDK deployment with Fastlane and Bitrise. My responsibilities extended through release monitoring and troubleshooting with the teams adopting each version.</p>
+      <div class="case-next">
+       <span class="eyebrow">Continue exploring</span>
+       <a href="/work/haptik/">Haptik · Turning a consumer assistant into an SDK ↗</a>
+      </div>
+     </article>
+    </div>
+   </main>
+   <footer class="footer">
+    <span>
+     Yogesh Singh · Engineer &amp; community builder · India
+    </span>
+    <div>
+     <a href="https://github.com/ygit">
+      GitHub
+     </a>
+     <a href="https://www.linkedin.com/in/yogeshsingh2810/">
+      LinkedIn
+     </a>
+     <a href="https://x.com/_yogeshsingh/">
+      X / Twitter
+     </a>
+    </div>
+   </footer>
+  </div>
+  <script defer="" src="/spotlight.js">
+  </script>
+ </body>
+</html>

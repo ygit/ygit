@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>From Haptik Personal Assistant to HaptikLib — Yogesh Singh</title>
+  <meta content="How I helped build Haptik’s consumer assistant, then turned its chat experience into an iOS SDK for other businesses." name="description"/>
+  <link href="https://yogeshsingh.space/work/haptik/" rel="canonical"/>
+  <meta content="From Haptik Personal Assistant to HaptikLib — Yogesh Singh" property="og:title"/>
+  <meta content="How I helped build Haptik’s consumer assistant, then turned its chat experience into an iOS SDK for other businesses." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://yogeshsingh.space/work/haptik/" property="og:url"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="#0e182b" name="theme-color"/>
+  <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="/styles.css" rel="stylesheet"/>
+  <meta content="@_yogeshsingh" name="twitter:creator"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="wrap">
+   <header class="header">
+    <a class="brand" href="/">
+     Yogesh Singh
+     <span>
+      .
+     </span>
+    </a>
+    <nav aria-label="Main navigation">
+     <a aria-current="page" href="/work/">
+      Work
+     </a>
+     <a href="/writing/">
+      Writing
+     </a>
+     <a href="/about/">
+      About
+     </a>
+     <a href="/speaking/">
+      Community &amp; Speaking
+     </a>
+    </nav>
+   </header>
+   <main id="main">
+    <div class="page-head">
+     <a class="back" href="/work/#mobile">← Mobile projects</a>
+     <p class="eyebrow case-eyebrow">Haptik · Feb 2016 – Sep 2018</p>
+     <h1>Turning Haptik’s assistant into an iOS SDK</h1>
+     <p class="intro">I joined Haptik as its second iOS engineer. When we started selling conversational software to other businesses, I built HaptikLib from scratch and made our own consumer app a client of it.</p>
+    </div>
+    <section class="case-summary" aria-labelledby="case-summary-heading">
+     <h2 id="case-summary-heading">At a glance</h2>
+     <dl>
+      <div><dt>Problem</dt><dd>The same assistant had to work in Haptik’s app and in partner apps with their own branding and user flows.</dd></div>
+      <div><dt>My contribution</dt><dd>I grew into leading iOS engineering across the consumer app and commercial SDK, including hiring, mentoring, and roadmap planning.</dd></div>
+      <div><dt>Key decision</dt><dd>Use one SDK for our own app and our partners. Let the product team configure how structured replies appear in chat.</dd></div>
+      <div><dt>Outcome &amp; evidence</dt><dd>HaptikLib shipped through CocoaPods. Our own app exercised the same messaging and rendering components available to partners.</dd></div>
+     </dl>
+    </section>
+    <div class="article-grid">
+     <aside>
+      <p><b>My role</b>Lead iOS Engineer</p>
+      <p><b>Tools &amp; platforms</b>iOS · MQTT · Core Data · MVVM · CocoaPods · Fastlane</p>
+      <a href="/#contact">Discuss this work ↗</a>
+     </aside>
+     <article class="prose">
+      <h2>When the chat needed to do more than display text</h2>
+      <p>In the consumer app, a conversation could lead to a cab booking, a meal order, or a payment. A bot response might need to present several choices and let the user act on one. Each type of response required a way to describe the content and the actions available to the user.</p>
+      <p>I worked with our backend and natural language processing teams on <strong>Haptik Structured Language (HSL)</strong>. I implemented the iOS parser for those JSON messages and built reusable chat components that the product team could configure from a dashboard.</p>
+      <h2>Building HaptikLib</h2>
+      <p>The move to B2B software changed the design question. Which parts of the experience should every app share, and what should a partner be able to customize? I led the move to MVVM across the app and SDK, implemented the Core Data stack for conversations, and worked on reliable message delivery over MQTT.</p>
+      <p>I built a reusable networking client, added certificate pinning, and made the chat UI themeable. Moving Haptik Personal Assistant onto the SDK gave us a way to experience the same integration work we asked of our partners.</p>
+      <p>I helped set up <a href="https://cocoapods.org/pods/HaptikLib">CocoaPods distribution</a> and added a <a href="https://github.com/hellohaptik/HaptikLib-iOS/pull/22">public changelog</a> so developers could follow changes between releases.</p>
+      <h2>What people could do in a conversation</h2>
+      <p>I led two product redesigns and worked on integrations across several kinds of transactions.</p>
+      <ul>
+       <li><strong>Payments.</strong> I led integrations with Amazon Pay, PhonePe, PayU, Freecharge, MobiKwik, and ICICI Bank, and guided work on a common payment wrapper for future providers.</li>
+       <li><strong>Transport and travel.</strong> I worked on cab booking through Ola and Uber, nearby services using Core Location and Google Maps, and travel integrations with MakeMyTrip and EaseMyTrip.</li>
+       <li><strong>Food delivery.</strong> My integration work also included Zomato and Swiggy.</li>
+      </ul>
+      <h2>Leading the iOS team</h2>
+      <p>As the team grew, I helped hire and mentor engineers, set the SDK roadmap, and made architectural decisions across both products. I established code review and crash monitoring practices, coordinated with QA, and automated builds and beta distribution using Fastlane, Buddybuild, Bitrise, and TestFlight.</p>
+      <p>I also worked on analytics with Flurry and CleverTap, and on referrals and deep links with Branch. Those integrations connected the chat experience to how people arrived in the app and what they did next.</p>
+      <p><a href="https://github.com/hellohaptik/HaptikLib-iOS">Explore the iOS SDK</a> · <a href="https://www.youtube.com/watch?v=jusArrC88JM">Watch my talk on MQTT in chat apps</a></p>
+      <div class="case-next">
+       <span class="eyebrow">Continue exploring</span>
+       <a href="/work/inspeero/">Inspeero · Keeping a remote in sync with a media player ↗</a>
+      </div>
+     </article>
+    </div>
+   </main>
+   <footer class="footer">
+    <span>
+     Yogesh Singh · Engineer &amp; community builder · India
+    </span>
+    <div>
+     <a href="https://github.com/ygit">
+      GitHub
+     </a>
+     <a href="https://www.linkedin.com/in/yogeshsingh2810/">
+      LinkedIn
+     </a>
+     <a href="https://x.com/_yogeshsingh/">
+      X / Twitter
+     </a>
+    </div>
+   </footer>
+  </div>
+  <script defer="" src="/spotlight.js">
+  </script>
+ </body>
+</html>

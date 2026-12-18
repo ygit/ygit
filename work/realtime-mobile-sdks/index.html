@@ -4,11 +4,11 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <title>
-   Real-Time iOS &amp; Mobile SDKs — Yogesh Singh
+   Real-time audio and video SDKs at 100ms — Yogesh Singh
   </title>
   <meta content="Yogesh Singh’s work on iOS, Flutter, and React Native communication SDKs at 100ms, with public examples and talks." name="description"/>
   <link href="https://yogeshsingh.space/work/realtime-mobile-sdks/" rel="canonical"/>
-  <meta content="Real-Time iOS &amp; Mobile SDKs — Yogesh Singh" property="og:title"/>
+  <meta content="Real-time audio and video SDKs at 100ms — Yogesh Singh" property="og:title"/>
   <meta content="Yogesh Singh’s work on iOS, Flutter, and React Native communication SDKs at 100ms, with public examples and talks." property="og:description"/>
   <meta content="website" property="og:type"/>
   <meta content="https://yogeshsingh.space/work/realtime-mobile-sdks/" property="og:url"/>
@@ -47,89 +47,50 @@
    </header>
    <main id="main">
     <div class="page-head">
-     <a class="back" href="/work/">
-      ← All work
-     </a>
-     <h1>
-      Real-time iOS
-      <br/>
-      &amp; mobile SDKs
-     </h1>
-     <p class="intro">
-      Communication software that other developers embed in their applications.
-     </p>
+     <a class="back" href="/work/#mobile">← Mobile projects</a>
+     <p class="eyebrow case-eyebrow">100ms · Real-time communication</p>
+     <h1>Building video SDKs for iOS, Flutter, and React Native</h1>
+     <p class="intro">I joined 100ms as one of its first five engineers. Another engineer and I built the WebRTC-based iOS SDK from scratch. I then led the architecture and initial development of the Flutter and React Native SDKs.</p>
     </div>
     <section class="case-summary" aria-labelledby="case-summary-heading">
      <h2 id="case-summary-heading">At a glance</h2>
      <dl>
-       <div>
-<dt>Problem</dt>
-<dd>Product teams need communication APIs that fit their application lifecycle and remain understandable when an integration fails.</dd>
-</div>
-       <div>
-<dt>My contribution</dt>
-<dd>Built the 100ms iOS SDK in a two-person team; started Flutter/React Native SDKs while managing three engineers; earlier geofencing, diagnostics, and commercial SDK work.</dd>
-</div>
-       <div>
-<dt>Key decision</dt>
-<dd>Treat API behavior, application state, release delivery, and integrator diagnostics as parts of the same developer experience.</dd>
-</div>
-       <div>
-<dt>Outcome &amp; evidence</dt>
-<dd>Public iOS, Flutter, and React Native SDKs and integration examples are linked below, alongside related framework and messaging talks.</dd>
-</div>
+      <div><dt>Problem</dt><dd>Apps need a consistent picture of a live room even as participants join, media arrives, and the operating system interrupts audio.</dd></div>
+      <div><dt>My contribution</dt><dd>I worked on WebRTC architecture, audio sessions, reliability, and diagnostics. I managed three engineers across the cross-platform SDKs.</dd></div>
+      <div><dt>Key decision</dt><dd>Track the media and its identifying information separately so we can diagnose what an app is waiting for.</dd></div>
+      <div><dt>Outcome &amp; evidence</dt><dd>The public SDKs and examples below show the developer APIs, including how a React Native app receives changes to its participant list.</dd></div>
      </dl>
     </section>
     <div class="article-grid">
      <aside>
-      <p>
-       <b>
-        Context
-       </b>
-       100ms communication SDKs
-      </p>
-      <p>
-       <b>
-        My role
-       </b>
-       iOS frameworks engineering; React Native / Flutter engineering management
-      </p>
-      <p>
-       <b>
-        Tools &amp; platforms
-       </b>
-       Swift · iOS · WebRTC · Flutter · React Native
-      </p>
+      <p><b>My role</b>iOS frameworks engineer, then engineering manager for Flutter and React Native</p>
+      <p><b>Tools &amp; platforms</b>Swift · WebRTC · iOS · Android · Flutter · React Native</p>
+      <a href="/#contact">Discuss this work ↗</a>
      </aside>
      <article class="prose">
-      <h2>Building the 100ms SDKs</h2>
-      <p>I built the WebRTC-based iOS SDK from scratch as part of a two-person team. The product covered live audio/video, HLS and RTMP streaming, chat, screen sharing, and interactive features such as whiteboards, polls, and quizzes, with call-reliability and analytics capabilities.</p>
-      <p>I then started the Flutter and React Native SDKs while managing three engineers and contributing to the iOS and Android SDKs. This combined hands-on framework work with responsibility for delivering developer-facing APIs across platforms.</p>
+      <h2>What an app needs to know</h2>
+      <p>Consider a video tile that shows a name but no picture. Has the participant stopped sending video? Is the client waiting for a track? Or has a track arrived that the SDK can’t yet match to the right participant?</p>
+      <p>At 100ms I worked on the boundary between WebRTC and the application. A room can support live audio and video, HLS and RTMP streaming, chat, screen sharing, whiteboards, polls, and quizzes. Each app decides what to display using the state and callbacks it receives from the SDK.</p>
       <picture>
 <source media="(max-width: 600px)" srcset="/assets/sdk-layers-mobile.svg"/>
 <img alt="Conceptual application, SDK, and media/platform boundaries." class="plate" height="270" src="/assets/sdk-layers.svg" width="760"/>
 </picture>
-      <h2>CleverTap: geofencing and SDK quality</h2>
-      <p>At CleverTap, I built the geofencing module using Apple’s Core Location framework. It gave the iOS SDK a reusable location-based capability that application teams could integrate into their own products.</p>
-      <p>I introduced unit and behavioral testing with Quick, Nimble, and OCMock, led integration of Bitrise and CodeBeat, and worked on features across Flutter, React Native, Unity, Cordova, Segment, and mParticle integrations. I also built demo applications for native and hybrid SDK capabilities.</p>
-      <p>
-<a href="https://github.com/CleverTap/clevertap-geofence-ios">Public geofencing SDK, examples, and tests ↗</a>
-</p>
-      <h2>WebEngage: tools for the engineers using the SDK</h2>
-      <p>I implemented asynchronous initialization with Grand Central Dispatch and built the “Doctor” application to help debug SDK behavior. I standardized integration documentation for native and hybrid SDKs and created demo apps showing how to use the APIs.</p>
-      <p>I also automated SDK deployment with Fastlane and Bitrise. The work connected runtime behavior, integration support, and release delivery: a developer needed to understand the API, observe what happened inside their app, and adopt a new version reliably.</p>
-      <h2>Haptik: turn a product into a reusable SDK</h2>
-      <p>I led the iOS team responsible for the consumer application and commercial framework. I built the SDK from scratch and converted the original application into a client of it, so shared capabilities served both the product and external integrators.</p>
-      <p>I led the MVVM architecture work and implemented the Core Data stack, MQTT-based messaging improvements, a reusable JSON-driven customization layer, and chat components configurable from a product dashboard.</p>
-      <p>My work also included a reusable networking client, SSL pinning, payments and cab-booking integrations, analytics, referrals, deep linking, and internal build distribution through Buddybuild and Bitrise.</p>
-      <h2>Inspeero: connected devices and background synchronization</h2>
-      <p>For Electrocompaniet Remote, a mobile interface to a home media system, I implemented multi-context Core Data and background synchronization for a library of more than 10,000 music tracks. The synchronization used GCD and a parent/child context structure to handle library changes alongside the app’s local state.</p>
-      <p>The application also involved local device discovery, socket communication, gesture-driven interactions, and custom drawing. These were early examples of the asynchronous state and integration problems that later became central to my SDK and voice-AI work.</p>
-      <h2>The common engineering thread</h2>
-      <p>Across these products, the useful work went beyond implementing an API. It included making behavior observable, giving integrators practical examples, keeping application and library state consistent, and building a release process that other teams could use.</p>
-      <h2>
-       Explore the public work
-      </h2>
+      <h2>Diagnosing a missing video track</h2>
+      <p>WebRTC delivers media tracks while signaling tells the client which participant published each track. Either can arrive first. Treating every gap as an error would create noise during a normal join.</p>
+      <p>I added timestamps and analytics to distinguish a temporary ordering difference from a mismatch that persisted. That gave us a way to investigate a report even when the same sequence was hard to reproduce locally.</p>
+      <dl class="signal-list">
+       <div><dt>Media arrives first</dt><dd>The SDK has a track but still needs the information that connects it to the right participant.</dd></div>
+       <div><dt>Signaling arrives first</dt><dd>The SDK knows to expect the track. The corresponding WebRTC media has yet to arrive.</dd></div>
+       <div><dt>The gap persists</dt><dd>The diagnostic event identifies the missing side of the pair. Recovery and rendering still need separate checks.</dd></div>
+      </dl>
+      <h2>Handling interruptions on iOS</h2>
+      <p>I also worked on call reliability and audio session management. An incoming phone call, for example, can interrupt audio while the participant is still in the room. Debugging that experience means checking the operating system’s audio session alongside the participant’s microphone state and the room connection.</p>
+      <h2>Taking the SDK across platforms</h2>
+      <p>I managed three engineers across Flutter and React Native while continuing to contribute to iOS and Android. One challenge was deciding how much native room state to expose to application code when membership changed.</p>
+      <p>In React Native, I worked on the <a href="https://github.com/100mslive/100ms-react-native/pull/1228">participant list update API</a>. I wrote the Swift bridge that forwards lists of added and removed participants. The JavaScript application can use those changes to update its roster incrementally as people join and leave.</p>
+      <h2>Working with enterprise developers</h2>
+      <p>I worked directly with customer engineers from their first integration through launch and scaling. During a production incident, a report about a missing participant could involve the native SDK, an event crossing the bridge, or the app’s handling of that event. Being able to follow the same update across those boundaries helped us narrow the investigation.</p>
+      <h2>Explore the public work</h2>
       <ul>
        <li>
         <a href="https://github.com/100mslive/100ms-ios-sdk">
@@ -162,9 +123,11 @@
         </a>
        </li>
       </ul>
-      <a class="back" href="/work/">
-       ← Explore other work
-      </a>
+      <div class="case-next">
+       <span class="eyebrow">Continue exploring</span>
+       <a href="/work/healthcare-voice-agents/">My next chapter at 100ms · Healthcare voice agents ↗</a>
+       <a href="/work/clevertap/">Earlier work · Geofencing at CleverTap ↗</a>
+      </div>
      </article>
     </div>
    </main>

@@ -54,9 +54,9 @@
      <h2 id="case-summary-heading">At a glance</h2>
      <dl>
        <div><dt>Problem</dt><dd>A non-covered answer could end useful collection or blur prior authorization, exceptions, and their appeals.</dd></div>
-       <div><dt>My contribution</dt><dd>Recovery routes, shared appeal questions, state-dependent gates, and aligned completion and resume behavior.</dd></div>
+       <div><dt>My contribution</dt><dd>I built the agents from scratch, including conversation logic, structured extraction, and evaluations. I also extended the shared rules that grade a call.</dd></div>
        <div><dt>Key decision</dt><dd>Make the question plan and downstream grading follow the same pathway-specific rules.</dd></div>
-       <div><dt>Outcome &amp; evidence</dt><dd>Explicit recovery paths supported by schema and shared-engine checks. Prompt and audio coverage applies to specific revisions; remaining verification limits are detailed below.</dd></div>
+       <div><dt>Outcome &amp; evidence</dt><dd>Schema checks and shared tests cover the recovery paths. The prompt and audio tests below cover specific revisions.</dd></div>
      </dl>
     </section>
     <div class="article-grid">
@@ -66,24 +66,31 @@
 <p>
 <b>Focus</b>Conversation design · Workflow engineering</p>
 <p>
-<b>My scope</b>Specific workflow, correctness, and reliability contributions within the team's platform.</p>
+<b>My scope</b>Benefits verification on the shared 100ms voice platform.</p>
 <p>
 <b>Evidence</b>Historical implementation and test results, reviewed November 2026.</p>
 <a href="/#contact">Discuss this work ↗</a>
 </aside>
 <article class="prose">
-<h2>The problem</h2>
-<p>A “not covered” answer was not always the end of a useful benefits-verification call. A payer representative might offer prior authorization, an exception request, or an appeal. A linear script could miss that route—or mix two different processes together.</p>
-<h2>What I built</h2>
-<p>I built benefits-verification agents from scratch on the 100ms voice platform. A topic-based state machine guides the agent through the insurer’s automated phone menu and the conversation with the representative. A background language model extracts answers into Pydantic models generated from Protobuf schemas. The fields already confirmed determine which questions the agent can skip.</p>
-<p>After the call, a rules engine derives coverage fields and grades the result for audit and human review. I work across both sides of that boundary. When I change what the agent asks, I also check what it saves and what the grader requires.</p>
+<h2>From the phone menu to a saved record</h2>
+<p>I built the benefits verification agents from scratch on the <a href="/work/agent-platform/#voice">100ms voice platform</a>. Each call has two jobs. The agent has to hold a useful conversation with an insurer and leave a record that a reviewer can understand after the call.</p>
+<p>I organized the conversation as a state machine with a topic for each part of the call. It guides the agent through the automated phone menu, then adapts the next question to what the representative has already confirmed. A background language model extracts answers while the conversation continues.</p>
+<h2>When the answer is “not covered”</h2>
+<p>Imagine a representative says a drug isn’t covered, an exception is possible, and nobody has filed a request yet. That last detail changes which questions make sense.</p>
+<dl class="signal-list">
+ <div><dt>Ask next</dt><dd>Find out how to submit an exception request. Skip questions about appealing a denial when there has been no request.</dd></div>
+ <div><dt>Save</dt><dd>Record that the exception route is available and that the request is unfiled. Leave the appeal outcome unknown.</dd></div>
+ <div><dt>Grade</dt><dd>Use the same eligibility condition when checking completeness. Otherwise a grader can penalize the agent for correctly skipping the appeal.</dd></div>
+ <div><dt>Resume</dt><dd>If the call drops, rebuild the next topic from confirmed facts that still apply to this plan. <a href="/work/stateful-retries/">Some retries need fresh evidence.</a></dd></div>
+</dl>
+<h2>Turning spoken answers into structured data</h2>
+<p>I built the background extraction pipeline using Pydantic models generated from Protobuf schemas. A type check can validate a date, but it can’t tell which request the date belongs to. I added <a href="/work/structured-extraction/">checks for values copied between requests</a> before the system derives coverage.</p>
+<p>I extended the <a href="/work/shared-decision-engine/">Python and TypeScript grading rules</a> that turn those fields into a call outcome and identify records for audit or human review. A change to the question plan can also change what counts as a complete record.</p>
 <h2>Engineering decisions</h2>
 <h3>Follow the process the payer actually describes.</h3>
-<p>I implemented a recovery cascade for non-covered drugs, keeping prior authorization (PA), exception requests, and their appeals in separate paths. When valid recovery establishes coverage, the agent returns to the remaining benefit questions.</p>
-<h3>Share the rule behind the question.</h3>
-<p>Shared appeal modules and explicit field mappings keep the conversational path aligned with Python and TypeScript grading. A question should stop being required for the same reason that the agent stops asking it.</p>
+<p>I built separate paths for prior authorization, exception requests, and their appeals. If the representative establishes coverage through one of these paths, the agent returns to the remaining benefit questions.</p>
 <h3>Design for answers that arrive asynchronously.</h3>
-<p>The foreground model can render the next turn before background extraction commits the latest answer. I account for that lag in gates, replay scenarios, and resumed-call behavior.</p>
+<p>The agent can start its next turn before the extractor has saved the answer it just heard. My <a href="/work/agent-evaluation/">replay tests</a> recreate that timing. Starting every test with a fully populated record would hide the very failure I wanted to catch.</p>
 <h2>Results &amp; verification</h2>
 <p>The original recovery change was checked with question-to-schema validation, shared scenarios, and Python/TypeScript engine suites. Later appeal work added repeated prompt replays and audio-flow tests.</p>
 <p>These checks cover different revisions. Live verification and Cekura remeasurement were not established for every rollout, and the final strengthened audio revision still needed a rerun.</p>

@@ -13,7 +13,7 @@ Run `python3 -m http.server 8080 --bind 127.0.0.1` from this repository.
 - `spotlight.js`: subtle pointer-following background glow. Disabled for touch/coarse pointers and reduced motion; hides on pointer exit, keyboard navigation, or loss of focus.
 - `navigation.js`: progressive enhancement that highlights the visible homepage section. All links work without JavaScript.
 - `assets/*.svg`: conceptual diagrams, not exact production architecture. `<picture>` selects vertical diagrams at widths up to 600px so labels stay readable on phones.
-- `work/*/index.html`: eleven engineering case studies: eight AI stories, shared decision logic, platform context, and iOS/mobile SDKs.
+- `work/*/index.html` contains 15 case studies covering AI workflows, shared decision logic, platform engineering, and mobile projects.
 - `about/`, `speaking/`, `writing/`: detailed career, community, talks, and draft engineering notes.
 - `tests/test_site.py`: standard-library checks for routes, navigation targets, metadata, and image accessibility. Run `python3 -m unittest discover -s tests -v` and `node --test tests/*.test.cjs`.
 
@@ -21,7 +21,7 @@ Edit HTML directly. Keep canonical URLs and sitemap.xml aligned with new pages. 
 
 ## Content scope
 
-Personal contributions are distinguished from the larger platform and public product capabilities. The case studies contain no customer payloads, internal links, or invented impact metrics. CleverTap/WebEngage scope incorporates the owner’s SDK delivery, monitoring, and integration-support clarification. Detailed 100ms SDK ownership can be expanded further. Platform content was checked against the five repositories supplied by the owner. Dates are retained from the existing profile. The new writing remains draft copy for review.
+Personal contributions are distinguished from the larger platform and public product capabilities. The case studies contain no customer payloads, internal links, or invented impact metrics. The career timeline follows the owner’s résumé and role clarifications. Only public projects and references belong in the site.
 
 CNAME and Wrangler configuration are retained. No deployment has been performed.
 
@@ -35,7 +35,7 @@ The homepage includes 15 native HTML disclosures across agent architecture, voic
 
 ## Flagship project organization
 
-The homepage and work index group the detailed stories under healthcare voice workflows, reliable extraction and decision systems, and agent evaluation tooling. These are connected areas of contribution within the 100ms platform, not claims of sole ownership of three separate products. The work index retains links to all eleven case studies, including platform and SDK work. Every case study begins with an accessible definition-list summary of the problem, contribution, key decision, and outcome/evidence. Historical measurements retain their sample and verification limits.
+The homepage and work index group the detailed stories under healthcare voice workflows, reliable extraction and decision systems, and agent evaluation tooling. These are connected areas of contribution within the 100ms platform, not claims of sole ownership of three separate products. The work index links directly to every case study, including platform and SDK work. Every case study begins with an accessible definition-list summary of the problem, contribution, key decision, and outcome/evidence. Historical measurements retain their sample and verification limits.
 
 ## Résumé-backed career detail
 
@@ -44,3 +44,9 @@ The owner supplied a one-page current résumé and a February 2021 résumé. The
 ## Repository-verified project scope and education
 
 The medical-fax and patient-scheduling pages were checked against local source and contribution history. The fax story credits service, review, scoring, and workflow integration work. The scheduling story credits agent-side behavior and coordination; the Temporal/Playwright EHR executor is described as wider platform context. No reduction in manual review, booking success rate, or current deployment state is inferred. Education uses B.E. in Computer Engineering, with the owner-confirmed Xavier Institute of Engineering, Mahim, and the résumé’s University of Mumbai / 2010–2014 dates.
+
+## Career and project navigation
+
+The homepage and About page link to a dedicated 100ms SDK story and separate CleverTap, WebEngage, Haptik, and Inspeero case studies. Keep those pages accessible from the mobile project directory at `/work/#mobile`. Each page uses the existing case study layout and works without JavaScript.
+
+The 100ms timeline distinguishes the original two-person iOS effort, management of three engineers across Flutter and React Native, and the move to a senior individual contributor role in late 2024. The AI pages distinguish agent ownership from wider voice and booking infrastructure. The older projects draw on the owner’s 2019 and 2021 résumés, confirmed experience descriptions, and public contributions. Keep historical integration test coverage scoped to the specific SDK wrappers.

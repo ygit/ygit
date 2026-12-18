@@ -93,7 +93,7 @@ em { font-style: normal; color: var(--green); }
 .header nav a { text-decoration: none; }
 .header nav a[aria-current="page"] { color: var(--green); }
 .page-head { max-width: 840px; padding: 65px 0 45px; }
-.page-head h1 { margin: 25px 0; }
+.page-head h1 { margin: 25px 0; text-wrap: balance; }
 .intro { font-size: 18px; color: var(--muted); }
 .article-grid { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 65px; padding-bottom: 65px; }
 aside { font-size: 13px; color: var(--muted); }
@@ -305,4 +305,30 @@ tbody th { font-weight: 500; }
   .flagship-index .flagship { padding: 28px 0; }
   .case-summary { padding: 20px; margin-bottom: 30px; }
   .case-summary dl { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* Stages of a workflow, with a single reading order at every width. */
+.signal-list { margin: 24px 0 32px; border-block: 1px solid var(--line); }
+.signal-list > div { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 22px; padding: 17px 0; }
+.signal-list > div + div { border-top: 1px solid var(--line); }
+.signal-list dt { color: var(--green); font-size: 14px; font-weight: 600; }
+.signal-list dd { margin: 0; color: var(--muted); font-size: 15px; }
+.project-directory { margin: 0; padding: 0; list-style: none; }
+.project-directory a {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.project-directory .company { font: 12px/1.6 var(--mono); color: var(--green); }
+.project-directory strong { display: block; margin-bottom: 6px; font-size: 18px; line-height: 1.4; text-wrap: balance; }
+.project-directory small { display: block; color: var(--muted); font-size: 14px; }
+.project-directory a:is(:hover, :focus-visible) strong { color: var(--green); text-decoration: underline; }
+@media (max-width: 600px) {
+  .signal-list > div { grid-template-columns: 1fr; gap: 5px; }
+  .project-directory a { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .project-directory .company { grid-column: 1 / -1; }
 }

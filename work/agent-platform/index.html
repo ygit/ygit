@@ -6,10 +6,10 @@
   <title>
    AI Agent Platform — Yogesh Singh
   </title>
-  <meta content="Core contribution across shared schemas, Python and Go services, Temporal, React dashboards, and Kubernetes deployment in the 100ms AI agent platform." name="description"/>
+  <meta content="My work on real-time voice, structured data, and AI-assisted engineering within the wider 100ms healthcare platform." name="description"/>
   <link href="https://yogeshsingh.space/work/agent-platform/" rel="canonical"/>
   <meta content="AI Agent Platform — Yogesh Singh" property="og:title"/>
-  <meta content="Core contribution across shared schemas, Python and Go services, Temporal, React dashboards, and Kubernetes deployment in the 100ms AI agent platform." property="og:description"/>
+  <meta content="My work on real-time voice, structured data, and AI-assisted engineering within the wider 100ms healthcare platform." property="og:description"/>
   <meta content="website" property="og:type"/>
   <meta content="https://yogeshsingh.space/work/agent-platform/" property="og:url"/>
   <meta content="summary" name="twitter:card"/>
@@ -56,7 +56,7 @@
       around the agent
      </h1>
      <p class="intro">
-      Shared contracts, application services, and deployment infrastructure that connect a voice conversation to a business workflow.
+      I contributed to the real-time voice pipeline and the services that turn a call into a record. I also led the AI-assisted engineering initiative on our team.
      </p>
     </div>
     <section class="case-summary" aria-labelledby="case-summary-heading">
@@ -68,7 +68,7 @@
 </div>
        <div>
 <dt>My contribution</dt>
-<dd>Shared field definitions, extraction guidance, case-processing integration, review tooling, and production operations.</dd>
+<dd>Voice integration, shared field definitions, extraction, case processing, audit tooling, and release automation.</dd>
 </div>
        <div>
 <dt>Key decision</dt>
@@ -102,18 +102,17 @@
       </p>
      </aside>
      <article class="prose">
-      <h2>
-       A voice agent is part of a larger system
-      </h2>
-      <p>
-       I’m a core contributor to the AI agent platform at 100ms. My work spans the conversation application and the services around it: shared schemas, case processing, backend integration, evaluation, and production operations.
-      </p>
-      <p>
-       The boundaries are important. A correct conversation can still produce an unusable outcome if a generated model, backend field, dashboard, or completion rule interprets the result differently.
-      </p>
-      <h2>
-       Shared schemas and generated models
-      </h2>
+      <h2 id="voice">Following a single turn through the voice stack</h2>
+      <p>When a representative pauses halfway through an answer, how long should the agent wait? Respond too soon and the agent talks over them. Wait too long and a caller may think the line has dropped.</p>
+      <p>I contributed to the voice infrastructure and production monitoring at 100ms. Here’s what happens between hearing a caller and speaking back.</p>
+      <dl class="signal-list">
+       <div><dt>Receive audio</dt><dd>Twilio or Telnyx streams the call over WebSockets. Silero voice activity detection helps identify speech and pauses.</dd></div>
+       <div><dt>Understand the turn</dt><dd>Deepgram transcribes speech. The conversation model uses that text and the current topic to choose its next question or call a tool.</dd></div>
+       <div><dt>Respond and record</dt><dd>ElevenLabs or Cartesia synthesizes the reply. In parallel, the <a href="/work/healthcare-voice-agents/">background extractor I built</a> records what the caller confirmed.</dd></div>
+       <div><dt>Investigate</dt><dd>I use Langfuse traces, Grafana, and VictoriaLogs to follow model calls and operational events. PagerDuty alerts bring incidents to the team’s attention.</dd></div>
+      </dl>
+      <p>That separation matters during debugging. A repeated question might come from a missed word, an early turn boundary, or an answer that the model heard but the extractor had yet to save. I use <a href="/work/agent-evaluation/">replay and audio tests</a> to isolate those cases.</p>
+      <h2>Shared schemas and generated models</h2>
       <p>
        <strong>
         Protocol Buffers and Buf
@@ -288,15 +287,12 @@
        </strong>
        secrets management. My privacy-related work includes PHI-redacted transcript access for audit tooling.
       </p>
-<h2>AI-assisted engineering and release workflows</h2>
-<p>I set up shared skills, hooks, and instructions for Claude Code and OpenAI Codex, along with AI pull-request review automation. This work also included CI, dependency-security and release automation, canary-release workflows, and GitOps deployment through Argo CD.</p>
-<p>I added automation tests around these workflows and PHI guards for AI coding sessions. The aim was to make the development process repeatable while preserving checks around what tools can read, change, and release.</p>
-      <h2>
-       How I approach changes across these layers
-      </h2>
-      <p>
-       I trace a change from the field or conversation rule through its consumers, then check the relevant boundaries: generated models, extraction behavior, shared decision scenarios, backend outputs, and deployment configuration. The task is to make the pieces agree, and to keep enough evidence to explain a failure when they do not.
-      </p>
+      <h2 id="engineering">Leading AI-assisted engineering at 100ms</h2>
+      <p>I led the team’s adoption of Claude Code and OpenAI Codex and mentored engineers on the AI team. I wrote shared instructions, reusable skills, and hooks so an engineer working on an agent could start with the team’s conventions for testing and review.</p>
+      <h3>Reviewing a change across services</h3>
+      <p>Take a change to a benefits question. I trace it from the prompt to the field the extractor writes, then check the grading rule and the tests for both implementations. I set up automated pull request reviews and added safeguards for protected health information in AI coding sessions. I also contributed redacted transcript access for audit reviews.</p>
+      <h3>Getting a reviewed change into production</h3>
+      <p>I automated CI checks, dependency security checks, and release and canary workflows. I added tests for the automation itself. Argo CD syncs the deployment configuration from Git, giving us a place to check which version a rollout selected when investigating a call.</p>
       <a class="back" href="/work/">
        ← Explore other work
       </a>

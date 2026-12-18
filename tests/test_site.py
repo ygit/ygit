@@ -74,6 +74,21 @@ class SiteTests(unittest.TestCase):
             expected.add(url)
         self.assertEqual(set(urls), expected)
 
+    def test_every_case_study_is_linked_from_work(self):
+        work = ROOT / 'work'
+        links = {urlparse(ref).path for ref in self.documents[work / 'index.html'].refs}
+        for page in work.glob('*/index.html'):
+            with self.subTest(page=page.parent.name):
+                self.assertIn(f'/work/{page.parent.name}/', links)
+                self.assertIn('case-summary-heading', self.documents[page].ids)
+
+    def test_mobile_projects_are_accessible_from_both_timelines(self):
+        for source in ('index.html', 'about/index.html'):
+            with self.subTest(source=source):
+                paths = {urlparse(ref).path for ref in self.documents[ROOT / source].refs}
+                for slug in ('realtime-mobile-sdks', 'clevertap', 'webengage', 'haptik', 'inspeero'):
+                    self.assertIn(f'/work/{slug}/', paths)
+
     def test_diagrams_have_alternative_text_and_dimensions(self):
         for document in self.documents.values():
             for attrs in document.images:

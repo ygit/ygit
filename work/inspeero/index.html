@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Electrocompaniet Remote and five more iOS projects — Yogesh Singh</title>
+  <meta content="My work at Inspeero on Electrocompaniet Remote, background media sync, connected devices, and five other iOS projects." name="description"/>
+  <link href="https://yogeshsingh.space/work/inspeero/" rel="canonical"/>
+  <meta content="Electrocompaniet Remote and five more iOS projects — Yogesh Singh" property="og:title"/>
+  <meta content="My work at Inspeero on Electrocompaniet Remote, background media sync, connected devices, and five other iOS projects." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://yogeshsingh.space/work/inspeero/" property="og:url"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="#0e182b" name="theme-color"/>
+  <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="/styles.css" rel="stylesheet"/>
+  <meta content="@_yogeshsingh" name="twitter:creator"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="wrap">
+   <header class="header">
+    <a class="brand" href="/">
+     Yogesh Singh
+     <span>
+      .
+     </span>
+    </a>
+    <nav aria-label="Main navigation">
+     <a aria-current="page" href="/work/">
+      Work
+     </a>
+     <a href="/writing/">
+      Writing
+     </a>
+     <a href="/about/">
+      About
+     </a>
+     <a href="/speaking/">
+      Community &amp; Speaking
+     </a>
+    </nav>
+   </header>
+   <main id="main">
+    <div class="page-head">
+     <a class="back" href="/work/#mobile">← Mobile projects</a>
+     <p class="eyebrow case-eyebrow">Inspeero Technologies · Jul 2014 – Feb 2016</p>
+     <h1>A remote for a library of 50,000 tracks</h1>
+     <p class="intro">I was the primary iOS developer for Electrocompaniet Remote. I owned the architecture and implementation of an app that let people browse music and video, control playback, and manage speakers around their home.</p>
+    </div>
+    <section class="case-summary" aria-labelledby="case-summary-heading">
+     <h2 id="case-summary-heading">At a glance</h2>
+     <dl>
+      <div><dt>Problem</dt><dd>The media player held the library. The phone needed a local copy that could stay up to date while someone browsed or changed tracks.</dd></div>
+      <div><dt>My contribution</dt><dd>I built device communication, background synchronization, and controls for different players, rooms, and speakers.</dd></div>
+      <div><dt>Key decision</dt><dd>Separate the work of updating the catalog from the interface that reads it using multiple Core Data contexts.</dd></div>
+      <div><dt>Outcome &amp; evidence</dt><dd>The app supported libraries of around 50,000 tracks plus video. Electrocompaniet showcased it at CES in Las Vegas in 2015 and at later CES events.</dd></div>
+     </dl>
+    </section>
+    <div class="article-grid">
+     <aside>
+      <p><b>My role</b>iOS Developer</p>
+      <p><b>Tools &amp; platforms</b>Objective-C · UIKit · Bonjour · Core Data · Grand Central Dispatch</p>
+      <a href="/#contact">Discuss this work ↗</a>
+     </aside>
+     <article class="prose">
+      <h2>Finding and controlling the player</h2>
+      <p>I worked directly with international clients and firmware engineers to connect iPhones and iPads to Electrocompaniet’s home entertainment systems. The app discovered devices with Bonjour, established communication with the XBMC-based player, and listened for changes over a socket.</p>
+      <p>Different models exposed different controls. I separated request mapping, response parsing, and presentation so the interface could adapt to the connected hardware. That included a floating playback bar, a queue, audio and video tuning, and interactive controls for speakers and zones.</p>
+      <h2>Smart Sync</h2>
+      <p>A home media library can change while someone is browsing an album on the phone. Rebuilding the catalog on the UI thread would make that work compete with scrolling, playback controls, and gestures.</p>
+      <p>I built Smart Sync using Grand Central Dispatch and a parent Core Data context with multiple child contexts. Background work could process changes to the player’s library while the app displayed its local catalog. I used queues and semaphores to coordinate that work.</p>
+      <p>The UI had to feel like a remote even while that synchronization was running. I built gesture recognizers, custom drawing, and animations for controls that users could pan, swipe, tap, and rotate. The layouts supported both orientations on iPhone and iPad.</p>
+      <h2>Five other projects at Inspeero</h2>
+      <p>I also worked on games, financial services, and media apps. These projects ranged from implementing parts of a team’s existing design to designing interactions and matching logic myself.</p>
+      <h3>Timbuktu Apps</h3>
+      <p>On a three-person team, I worked on <em>Timbuktu Pizza</em> and <em>Christmas Cookies Pro</em>. I refined animations, gesture handling, and navigation, and helped set up the standard and Pro versions using shared code.</p>
+      <h3>Benefit Link</h3>
+      <p>I helped turn tables of insurance and retirement account data into an interactive portfolio for customers. My work included login and signup, a custom collection view layout, and expandable account sections.</p>
+      <h3>Kid Key</h3>
+      <p>I implemented parts of a matching algorithm that returned up to three suggested strategies for a behavior selected by a parent. I also designed and built the interactive carousel for browsing behaviors.</p>
+      <h3>Horoscope Evaluator</h3>
+      <p>This app aggregated content from multiple publishers. It combined reader ratings and reading history to personalize rankings, and supported saving text, images, and audio recordings.</p>
+      <h3>Masked Media</h3>
+      <p>This event media app built a browsable catalog from photos and videos hosted on a local network. It supported a configurable server address, full-screen image viewing, zoom, and playback controls.</p>
+      <div class="case-next">
+       <span class="eyebrow">Continue exploring</span>
+       <a href="/work/realtime-mobile-sdks/">100ms · Developer tools for live audio and video ↗</a>
+      </div>
+     </article>
+    </div>
+   </main>
+   <footer class="footer">
+    <span>
+     Yogesh Singh · Engineer &amp; community builder · India
+    </span>
+    <div>
+     <a href="https://github.com/ygit">
+      GitHub
+     </a>
+     <a href="https://www.linkedin.com/in/yogeshsingh2810/">
+      LinkedIn
+     </a>
+     <a href="https://x.com/_yogeshsingh/">
+      X / Twitter
+     </a>
+    </div>
+   </footer>
+  </div>
+  <script defer="" src="/spotlight.js">
+  </script>
+ </body>
+</html>

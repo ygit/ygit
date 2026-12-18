@@ -81,7 +81,7 @@
     <section id="about">
      <h2 class="about-lead">I build voice agents that call US health insurers to verify benefits.</h2>
      <p>At <a href="https://www.100ms.ai/">100ms</a>, my agents navigate phone menus, ask insurer representatives about coverage, and record what they confirm. I own features from the conversation and data schema through backend integration, evaluation, and release.</p>
-     <p>I started in iOS and have spent 12 years building software. I joined 100ms as one of its first five engineers and helped build its real-time audio and video SDK. Across 100ms, CleverTap, Jio-Haptik, and WebEngage, I worked directly with developers from their first SDK integration through launch and growth.</p>
+     <p>I joined 100ms as one of its first five engineers. I built the iOS SDK with one other engineer, then led our Flutter and React Native efforts. My <a href="/work/#mobile">mobile projects</a> also include chat, geofencing, and a remote for home media systems.</p>
      <div class="actions">
 <a class="button" href="#work">See how the agents work <span aria-hidden="true">↓</span>
 </a>
@@ -104,11 +104,11 @@
 <a href="/work/#voice-workflows">Benefits verification &amp; patient scheduling <span aria-hidden="true">↗</span>
 </a>
 </h3>
-      <p class="flagship-intro">I built agents for two kinds of calls. One asks insurers what a plan covers. The other calls patients for recall and appointment scheduling.</p>
+      <p class="flagship-intro">The benefits agent asks insurers what a plan covers. The scheduling agent calls patients to arrange appointments, including recalls and referrals.</p>
       <dl class="flagship-facts">
        <div>
 <dt>My contribution</dt>
-<dd>I built the question and retry logic for <a href="/work/healthcare-voice-agents/">insurer calls</a>. For <a href="/work/patient-scheduling/">patient scheduling</a>, I connected identity and eligibility checks to a booking tool and used its result to guide the next response.</dd>
+<dd>I built the <a href="/work/healthcare-voice-agents/">benefits agents</a> from scratch, including the conversation logic, background extraction, and evaluations. For <a href="/work/patient-scheduling/">patient scheduling</a>, I connected identity and eligibility checks to a booking tool and used its result to guide the next response.</dd>
 </div>
 
        <div>
@@ -392,11 +392,10 @@
 <h3>
 <a href="https://www.100ms.ai/">100ms ↗</a>
 </h3>
-<p class="job-role">Software Engineer E5 · Voice AI; previously iOS frameworks and cross-platform engineering management</p>
-<p>I work across production voice-agent behavior, shared schemas, backend integration, evaluation, and operations. I built voice agents from scratch for US insurance benefits verification and own features from prompts and schemas through release.</p>
-<p>My scheduling work included eligibility gates, handoffs, booking-tool coordination, and generated visit notes. I also built a Go fax-extraction service and added independent model review and confidence handling.</p>
-<p>I also set up AI-assisted engineering workflows: shared skills and instructions for Claude Code and Codex, review automation, release workflows, and PHI guards for coding sessions.</p>
-<p>As one of the first five engineers at 100ms, I built the WebRTC iOS SDK with one other engineer. I then started the Flutter and React Native SDKs and managed three engineers.</p>
+<p class="job-role">Software Engineer</p>
+<p>When 100ms moved into healthcare voice AI in late 2024, I became a senior individual contributor. I built <a href="/work/healthcare-voice-agents/">benefits verification agents</a> and the <a href="/work/agent-evaluation/">tools to evaluate them</a>. I also built a <a href="/work/fax-extraction/">Go service for referral faxes</a> and worked on <a href="/work/patient-scheduling/">patient scheduling</a>.</p>
+<p>I contributed to the <a href="/work/agent-platform/#voice">real-time voice infrastructure</a>, mentored engineers, and led the team’s <a href="/work/agent-platform/#engineering">adoption of Claude Code and Codex</a>.</p>
+<p>Earlier, I co-built the WebRTC iOS SDK, then led the initial architecture and development of our Flutter and React Native SDKs while managing three engineers.</p>
 <div class="tags">
 <span>Voice AI</span>
 <span>Python</span>
@@ -405,6 +404,7 @@
 <span>WebRTC</span>
 <span>Engineering leadership</span>
 </div>
+<a class="text-link" href="/work/realtime-mobile-sdks/">Explore the 100ms SDKs ↗</a>
 </div>
 </article>
 <article class="experience">
@@ -412,8 +412,8 @@
 <div>
 <h3>CleverTap</h3>
 <p class="job-role">Lead iOS Engineer</p>
-<p>Built the iOS geofencing module from scratch using Apple’s Core Location framework. Introduced unit and behavioral tests with Quick, Nimble, and OCMock, and led Bitrise and CodeBeat integration.</p>
-<p>Added features to native and hybrid SDKs, built demonstration apps, and supported engineers integrating the SDKs into their products.</p>
+<p>I owned the iOS SDK and built its geofencing framework from scratch. I brought feature flags to Flutter, inbox features to Unity, and notification callbacks to hybrid apps.</p>
+<p>I introduced automated testing and mobile CI across the team and worked with enterprise developers on performance issues and production incidents.</p>
 <div class="tags">
 <span>Core Location</span>
 <span>Geofencing</span>
@@ -422,7 +422,7 @@
 <span>React Native</span>
 <span>Unity</span>
 </div>
-<a class="text-link" href="https://github.com/CleverTap/clevertap-geofence-ios">Explore the geofencing SDK ↗</a>
+<a class="text-link" href="/work/clevertap/">Explore geofencing and SDK testing ↗</a>
 </div>
 </article>
 <article class="experience">
@@ -430,8 +430,7 @@
 <div>
 <h3>WebEngage</h3>
 <p class="job-role">Lead, Mobile Technology (iOS)</p>
-<p>Built asynchronous SDK initialization using Grand Central Dispatch and the “Doctor” app for debugging SDK behavior. Standardized native and hybrid integration documentation and built demo apps covering the SDK APIs.</p>
-<p>Automated SDK deployment with Fastlane and Bitrise, alongside release delivery, monitoring, and integration support.</p>
+<p>I led iOS SDK engineering and managed two junior engineers. My work spanned analytics, personalized campaigns, and messaging. I built WebEngage Doctor to help enterprise developers, customer success, and our own engineers diagnose integration problems.</p>
 <div class="tags">
 <span>SDK diagnostics</span>
 <span>GCD</span>
@@ -439,15 +438,15 @@
 <span>Fastlane</span>
 <span>Bitrise</span>
 </div>
+<a class="text-link" href="/work/webengage/">See how we debugged integrations ↗</a>
 </div>
 </article>
 <article class="experience">
 <div class="period">Feb 2016–Sep 2018</div>
 <div>
 <h3>Haptik</h3>
-<p class="job-role">iOS Engineer · Team leadership</p>
-<p>Led the iOS team working on the consumer app and commercial SDK. Built the SDK from scratch and made the original app a client of it, with shared MVVM architecture, Core Data persistence, and MQTT messaging.</p>
-<p>Built configurable chat components and reusable networking, and led integrations for payments, cab booking, analytics, referrals, and deep linking.</p>
+<p class="job-role">Lead iOS Engineer</p>
+<p>I joined as the second iOS engineer and grew into leading the team. When Haptik expanded from a consumer assistant into B2B software, I built HaptikLib and moved our own app onto the SDK. I also worked with the NLP team on structured chat responses and led payment integrations.</p>
 <div class="tags">
 <span>SDK architecture</span>
 <span>MVVM</span>
@@ -455,6 +454,7 @@
 <span>MQTT</span>
 <span>Product integrations</span>
 </div>
+<a class="text-link" href="/work/haptik/">Explore HaptikLib and the consumer app ↗</a>
 </div>
 </article>
 <article class="experience">
@@ -462,7 +462,7 @@
 <div>
 <h3>Inspeero Technologies</h3>
 <p class="job-role">iOS Developer</p>
-<p>Built music-player and connected-device applications, including Electrocompaniet Remote. Implemented multi-context Core Data and background library synchronization using GCD, alongside device communication and custom interactions.</p>
+<p>As the primary iOS developer for Electrocompaniet Remote, I worked with firmware engineers to keep a home media library of around 50,000 tracks plus video in sync. The app appeared at CES in 2015 and at later shows.</p>
 <div class="tags">
 <span>Connected devices</span>
 <span>Core Data</span>
@@ -470,9 +470,9 @@
 <span>GCD</span>
 <span>UIKit</span>
 </div>
+<a class="text-link" href="/work/inspeero/">Explore all six iOS projects ↗</a>
 </div>
 </article>
-<a class="text-link" href="/work/realtime-mobile-sdks/">SDK architecture, diagnostics &amp; integration work ↗</a>
 </section>
     <section id="stack">
 <h2 class="section-label">Technical toolkit</h2>

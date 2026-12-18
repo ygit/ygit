@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Geofencing and mobile SDKs at CleverTap — Yogesh Singh</title>
+  <meta content="How I built geofencing for iOS, extended Flutter and Unity integrations, and introduced automated testing across CleverTap’s mobile SDKs." name="description"/>
+  <link href="https://yogeshsingh.space/work/clevertap/" rel="canonical"/>
+  <meta content="Geofencing and mobile SDKs at CleverTap — Yogesh Singh" property="og:title"/>
+  <meta content="How I built geofencing for iOS, extended Flutter and Unity integrations, and introduced automated testing across CleverTap’s mobile SDKs." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://yogeshsingh.space/work/clevertap/" property="og:url"/>
+  <meta content="summary" name="twitter:card"/>
+  <meta content="#0e182b" name="theme-color"/>
+  <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="/styles.css" rel="stylesheet"/>
+  <meta content="@_yogeshsingh" name="twitter:creator"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="wrap">
+   <header class="header">
+    <a class="brand" href="/">
+     Yogesh Singh
+     <span>
+      .
+     </span>
+    </a>
+    <nav aria-label="Main navigation">
+     <a aria-current="page" href="/work/">
+      Work
+     </a>
+     <a href="/writing/">
+      Writing
+     </a>
+     <a href="/about/">
+      About
+     </a>
+     <a href="/speaking/">
+      Community &amp; Speaking
+     </a>
+    </nav>
+   </header>
+   <main id="main">
+    <div class="page-head">
+     <a class="back" href="/work/#mobile">← Mobile projects</a>
+     <p class="eyebrow case-eyebrow">CleverTap · Mar 2020 – Feb 2021</p>
+     <h1>Bringing geofencing to the CleverTap iOS SDK</h1>
+     <p class="intro">A retailer wants to send an offer when someone enters a store’s neighborhood. The app needs to recognize that crossing, respect the device’s location permissions, and give the campaign enough context to act.</p>
+    </div>
+    <section class="case-summary" aria-labelledby="case-summary-heading">
+     <h2 id="case-summary-heading">At a glance</h2>
+     <dl>
+      <div><dt>Problem</dt><dd>A location change on an iPhone has to reach the right campaign inside an app built by another team.</dd></div>
+      <div><dt>My contribution</dt><dd>I owned the iOS SDK, built its geofencing framework from scratch, and contributed to Flutter, React Native, and Unity.</dd></div>
+      <div><dt>Key decision</dt><dd>Keep the location implementation in a separate framework and pass the full geofence data along with each event.</dd></div>
+      <div><dt>Outcome &amp; evidence</dt><dd>The public SDK includes integration examples and tests. The changes below show how I extended it for iOS 14 and other platforms.</dd></div>
+     </dl>
+    </section>
+    <div class="article-grid">
+     <aside>
+      <p><b>My role</b>Lead iOS Engineer</p>
+      <p><b>Tools &amp; platforms</b>Core Location · Swift · Objective-C · Flutter · React Native · Unity</p>
+      <a href="/#contact">Discuss this work ↗</a>
+     </aside>
+     <article class="prose">
+      <h2>From a region crossing to a campaign event</h2>
+      <p>I built <a href="https://github.com/CleverTap/clevertap-geofence-ios">CleverTap Geofence</a> on Apple’s Core Location framework. An app could add the module to its existing CleverTap integration. When the device crossed a configured boundary, the SDK needed to tell the application which region triggered the event.</p>
+      <p>I worked on <a href="https://github.com/CleverTap/clevertap-geofence-ios/commit/5462ae3ff90f7c83145cfa0eafa9caddde003429">parsing the geofences</a> and <a href="https://github.com/CleverTap/clevertap-geofence-ios/commit/4733c7cb84ae23b4a4bee713cd22fa480cc90f30">sending the full payload</a> with a triggered event. When Apple changed location permissions in iOS 14, I <a href="https://github.com/CleverTap/clevertap-geofence-ios/pull/2">updated the framework</a> to handle those changes.</p>
+      <h2>What the app developer receives</h2>
+      <p>A push notification can carry a product ID or a destination screen. For an app built with Flutter or React Native, that information needs to cross the boundary between native iOS and the app’s own code. I added an <a href="https://github.com/CleverTap/clevertap-ios-sdk/pull/61">iOS callback for notification taps</a> that passes the custom key-value pairs to the integration.</p>
+      <ul>
+       <li><strong>Flutter.</strong> I added support for <a href="https://github.com/CleverTap/clevertap-flutter/pull/10">Product Config and feature flags</a> so apps could use remotely configured values.</li>
+       <li><strong>Unity.</strong> I brought <a href="https://github.com/CleverTap/clevertap-unity-sdk/pull/11">custom inboxes, native displays, and button callbacks</a> to iOS games and apps.</li>
+       <li><strong>Cordova.</strong> I changed the integration to <a href="https://github.com/CleverTap/clevertap-cordova/pull/81">install the iOS SDK and its image dependency through CocoaPods</a>.</li>
+      </ul>
+      <h2>Testing the integrations</h2>
+      <p>I introduced unit, behavioral, and end-to-end testing practices on the mobile team. We used Quick, Nimble, and OCMock to check how the integrations behaved. I also led the adoption of Bitrise for continuous integration and CodeBeat for automated code review.</p>
+      <p>The tests for the <a href="https://github.com/CleverTap/clevertap-segment-ios/pull/7">Segment integration</a> reached 100% code coverage and those for the <a href="https://github.com/CleverTap/mparticle-apple-integration-clevertap/pull/4">mParticle integration</a> exceeded 82%. Those figures cover the two integrations at the time of the changes. Each integration had to keep working as both SDKs evolved.</p>
+      <h2>Supporting enterprise teams</h2>
+      <p>I worked directly with engineers investigating production incidents and performance bottlenecks. I built native and cross-platform demo apps so a team could try an API in isolation and compare its behavior with their own integration.</p>
+      <div class="case-next">
+       <span class="eyebrow">Continue exploring</span>
+       <a href="/work/webengage/">WebEngage · Debugging an SDK inside a customer’s app ↗</a>
+      </div>
+     </article>
+    </div>
+   </main>
+   <footer class="footer">
+    <span>
+     Yogesh Singh · Engineer &amp; community builder · India
+    </span>
+    <div>
+     <a href="https://github.com/ygit">
+      GitHub
+     </a>
+     <a href="https://www.linkedin.com/in/yogeshsingh2810/">
+      LinkedIn
+     </a>
+     <a href="https://x.com/_yogeshsingh/">
+      X / Twitter
+     </a>
+    </div>
+   </footer>
+  </div>
+  <script defer="" src="/spotlight.js">
+  </script>
+ </body>
+</html>
