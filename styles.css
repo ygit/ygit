@@ -184,7 +184,8 @@ body::before {
 
 /* AI portfolio: evidence-led project rows and concise hiring context. */
 .identity .role { max-width: 305px; }
-.about-lead { font-size: clamp(30px, 3.2vw, 43px); line-height: 1.16; letter-spacing: -1.2px; }
+.about-lead { font-size: clamp(30px, 3.2vw, 43px); line-height: 1.16; letter-spacing: -1.2px; text-wrap: balance; }
+#about > p, .page-head > p { text-wrap: pretty; }
 .availability { display: flex; align-items: flex-start; gap: 11px; border-top: 1px solid var(--line); margin-top: 30px; padding-top: 20px; }
 .availability p { font-size: 12px; line-height: 1.8; margin: 0; }
 .status-dot { flex: 0 0 7px; height: 7px; background: var(--green); border-radius: 50%; margin-top: 7px; }

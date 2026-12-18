@@ -53,14 +53,18 @@
      <h1>
       From iOS SDKs to healthcare voice agents
      </h1>
-     <p class="intro">I’m Yogesh Singh, a software engineer in Mumbai. I started on Apple platforms and have spent 12 years building software, first for app developers and now for teams automating US healthcare calls.</p>
+     <p class="intro">I’m Yogesh Singh, a <strong>software engineer</strong> based in Mumbai. I’ve spent 12+ years building software, from apps and SDKs for Apple platforms to voice AI agents for healthcare.</p>
+     <p>At <a href="https://www.100ms.ai/"><strong>100ms AI</strong></a>, I built our benefits verification agents from scratch. They call US health insurers and speak with representatives about what a patient’s plan covers. I designed how they navigate phone menus, decide what to ask next, and resume a conversation after a dropped call. I also work on <a href="/work/patient-scheduling/">agents that help patients book appointments</a>.</p>
+     <p>One of the trickiest moments is when a representative corrects an answer mid-call. The agent might be ready to speak before the correction reaches the record. I built the <a href="/work/healthcare-voice-agents/">background extraction pipeline</a> that turns spoken answers into structured data and the <a href="/work/agent-evaluation/">replay tools</a> I use to test what the agent says and saves in those moments.</p>
+     <p>Previously at <a href="https://www.100ms.live/"><strong>100ms Live</strong></a>, I helped build live video conferencing and streaming SDKs for <strong>iOS, Flutter, and React Native</strong> used by thousands of developers worldwide. Before that, I built <a href="/work/#mobile">mobile SDKs</a> at CleverTap, WebEngage, and Jio-Haptik.</p>
+     <p>I also started <a href="https://swiftmumbai.in/"><strong>Swift Mumbai</strong></a>, one of India’s most active Apple developer communities. I regularly <a href="/speaking/">speak at conferences and meetups</a> across India.</p>
     </div>
     <section class="split">
-     <h2>From SDKs to voice AI</h2>
+     <h2>What video calls taught me about voice AI</h2>
      <div>
       <p>I joined 100ms in February 2021 as one of its first five engineers. Another engineer and I built the WebRTC iOS SDK from scratch. As we expanded into Flutter and React Native, I led the architecture and managed three engineers.</p>
-      <p>In late 2024, 100ms pivoted to healthcare voice AI. I moved into a senior individual contributor role, building agents that navigate insurer phone menus, speak with representatives, and turn their answers into structured records.</p>
-      <p>One habit carried over. When a developer reported a missing video tile, I needed to know which event their app received. When an agent repeats a question, I need to know which answer had actually been saved when it spoke. In both cases I build diagnostics that help me reconstruct the sequence.</p>
+      <p>When a developer reported a missing video tile, I needed to know whether the video track had arrived before the information that identified its owner. I added <a href="/work/realtime-mobile-sdks/">diagnostics to the SDK</a> to tell which piece was missing.</p>
+      <p>When 100ms moved into healthcare voice AI in late 2024, I took on a senior individual contributor role. I brought the same debugging habit with me. If an agent repeats a question, I reconstruct what it knew at the moment it spoke. The final transcript alone can make it look as though the answer was available all along.</p>
      </div>
     </section>
 <section>
